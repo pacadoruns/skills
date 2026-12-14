@@ -101,18 +101,21 @@ own tool list and this skill's folder for a source of recorded trainings.
 
 ## 3. Read
 
-1. Call get_trends with by: "week" and blocks: 53. It is the year week by week, counted by the
-   schedule, and it is what you work from: for each week and sport the trainings, the distance,
+1. Call get_trends with by: "week" and blocks: 18, three times: first as it is, then with
+   until set to the day before the from that answer gave, and once more the same way. Together
+   they are the year week by week, counted by the schedule, in three answers small enough to
+   read, and they are what you work from: for each week and sport the trainings, the distance,
    the time and the longest, and the best 1, 5, 20 and 60 minutes of that week, each with the
    heart rate over that stretch and the training it came from. Say those sums as given; count
    none of them again.
 2. Nothing held and nothing brought in: tell the athlete in two lines that there is nothing to
    read yet, that /help/garmin/runs-to-your-assistant says how trainings come in, and stop.
 3. Call list_recorded for the last six weeks, without detail: it names each training's
-   laps_from. Then call get_recorded for the laps of the trainings the figures lean on, ten to
-   twenty of them: the trainings that hold the best 20 and 60 minutes of the year and of the
-   last six weeks, each training of those six weeks whose laps_from is workout or manual, the ones the
-   athlete named in step 1, and one that looks odd. Read the laps one by one: the best 5 minutes
+   laps_from. Then call get_recorded for the laps of the trainings the figures lean on, twenty at
+   the most, in this order until twenty are read: the trainings that hold the best 20 and 60
+   minutes of the year and of the last six weeks, the ones the athlete named in step 1, the
+   trainings of those six weeks whose laps_from is workout or manual, newest first, and one
+   that looks odd. Read the laps one by one: the best 5 minutes
    of a training of repeats holds its rests, the laps do not. Ask for a series (every_s of 5 to
    30) only where the laps leave a question. Do not skip this step for size: a figure of today
    that rests on a training whose laps you did not read is not saved.
@@ -138,6 +141,9 @@ recordings are thin. Where they carry no figure, save none and say so.
   at that sport's threshold, the threshold in force on the training's date. A training that is
   not held gets no load. The schedule counts the seconds in each zone; you do not. A load is
   worked out from those counted seconds, never from a training's average pace, distance or time.
+  A sport that takes no zones (strength, other) has no counted seconds: work its load out from
+  its time and, where it holds one, its average heart rate set against the threshold heart rate
+  of the athlete's main sport, and say so in its note.
 - VO2max for run and ride, with its low and high: one for every week that holds a training of
   that sport, by the same rule as the thresholds.
 - Finish time ranges for today: for a runner 5 km, 10 km, half marathon and marathon.
@@ -179,14 +185,16 @@ When a call is refused, mend what it names and send it again; do not skip a trai
 
 Give the read in the athlete's language, in plain words, short enough to read in two minutes:
 about 400 words outside the tables, no table longer than eight rows, times as minutes and paces
-per km, never raw seconds.
+per km, never raw seconds. When it runs longer, cut it before you send it: three findings, and
+the lines under a chart down to what the chart does not already show.
 Each chart is one call of get_estimates with range: "1_year" and the chart named, also when
 your list of that tool's inputs shows no chart; it draws the chart in the chat. Call it, then
 write the lines that belong under it, from get_trends and from what you saved. Where no chart
 shows, the lines stand on their own; draw none yourself.
 
-First call get_trends with by: "week" and blocks: 53 once more: now each week also holds its
-load, its seconds in low, medium and high, and fitness, fatigue and form at its end.
+First read the year by week once more, in the same three calls of get_trends as in step 3:
+now each week also holds its load, its seconds in low, medium and high, and fitness, fatigue
+and form at its end.
 
 1. What it rests on, in two lines: how many recorded trainings, from when to when, from which
    source, how many still lack their heart rate (owed.heart_rate), and what is missing.
@@ -227,6 +235,10 @@ no verdict on it and do not tell the athlete what to do about it.
   you save. Without one of the two, leave it as it is.
 
 ## If something stops you
+
+- A figure shows up that you did not save in this chat (a load on a training you have not
+  saved, a zone set or a note that is not yours): another chat is writing to the schedule.
+  Save nothing more, tell the athlete what you saw, and ask which chat goes on.
 
 - The chat runs out: say how far you got. A next chat calls get_estimates first and carries on
   after read_through.
