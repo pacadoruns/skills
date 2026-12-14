@@ -183,6 +183,7 @@ def main():
     p.add_argument("--to", dest="end")
     p.add_argument("--ids")
     p.add_argument("--again", action="store_true")
+    p.add_argument("--brief", action="store_true")
     p.add_argument("--max", type=int, default=25)
     p.add_argument("--key-file")
     a = p.parse_args()
@@ -315,10 +316,15 @@ def main():
                 return ("not_sent", run_id, refused)
             answer = json.loads(body.decode("utf-8", "replace"))
             line = answer.get("line") if isinstance(answer.get("line"), dict) else {"sport": answer.get("sport"), "date": answer.get("date")}
+            if a.brief:
+                # A year at once: the line stays at the schedule, which lists it again in a shorter form.
+                sent = {"id": run_id, "stored": answer.get("stored"), "sport": answer.get("sport"), "date": answer.get("date")}
+            else:
+                sent = {"id": run_id, "stored": answer.get("stored"), "line": line}
             with lock:
-                state["chars"] += len(json.dumps(line))
+                state["chars"] += len(json.dumps(sent if a.brief else line))
                 state["owed"] = answer.get("owed", state["owed"])
-            return ("sent", run_id, {"id": run_id, "stored": answer.get("stored"), "line": line})
+            return ("sent", run_id, sent)
 
         with ThreadPoolExecutor(max_workers=WIDTH) as pool:
             results = list(pool.map(one, now))
