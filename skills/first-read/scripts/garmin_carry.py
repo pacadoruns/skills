@@ -10,10 +10,13 @@ trainings as the schedule then holds them.
   python3 garmin_carry.py --send-to <send_to> --ticket <ticket>
       [--from YYYY-MM-DD --to YYYY-MM-DD | --ids 123,456] [--again] [--max 25]
 
+Run one at a time: a second run started while one is going answers state busy.
+
 The key comes from the schedule's key locker, fetched with the ticket and held in memory only.
 --key-file names a file of the athlete's own instead. Standard library only.
 """
 import argparse
+import atexit
 import datetime
 import io
 import json
@@ -25,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -44,6 +48,11 @@ FILE_MAX = 4000000
 LINES_CHARS_MAX = 24000
 WIDTH = 3
 TIMEOUT_S = 40
+# One carry at a time in one place: two at once make Garmin ask to wait. A lock older than this is a run that died.
+LOCK = os.environ.get("CARRY_LOCK", "").strip() or os.path.join(tempfile.gettempdir(), "garmin_carry.lock")
+LOCK_STALE_S = 600
+# When Garmin asks to wait, the run waits this long once and tries that file again before it stops.
+PAUSE_S = float(os.environ.get("CARRY_PAUSE_S", "20"))
 
 
 class Blocked(Exception):
@@ -124,6 +133,20 @@ def stop(state, **more):
     finish(report, 1)
 
 
+def take_lock():
+    try:
+        if time.time() - os.path.getmtime(LOCK) > LOCK_STALE_S:
+            os.unlink(LOCK)
+    except OSError:
+        pass
+    try:
+        os.close(os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except OSError:
+        return False
+    atexit.register(lambda: os.path.exists(LOCK) and os.unlink(LOCK))
+    return True
+
+
 def refusal_of(status, body):
     try:
         refused = json.loads(body.decode("utf-8", "replace")).get("refused")
@@ -182,6 +205,8 @@ def main():
         if start > end or (end - start).days > RANGE_DAYS_MAX:
             stop("invalid", problem="a range runs forward and spans at most %d days" % RANGE_DAYS_MAX)
     limit = max(1, min(a.max, 50))
+    if not take_lock():
+        stop("busy", problem="another carry is running here; run one at a time, the next when this one has answered")
 
     try:
         # 1. The key: the athlete's own file, or the schedule's key locker, with the ticket.
@@ -239,13 +264,27 @@ def main():
         # 5. Download each file from Garmin and post it, unopened, to the import.
         now = wanted[:limit]
         lock = threading.Lock()
-        state = {"stop": None, "chars": 0, "owed": None}
+        state = {"stop": None, "chars": 0, "owed": None, "paused": False}
 
         def one(run_id):
+            try:
+                # A long run keeps its lock fresh, so it is not taken for one that died.
+                os.utime(LOCK, None)
+            except OSError:
+                pass
             with lock:
                 if state["stop"] or state["chars"] >= LINES_CHARS_MAX:
                     return ("left", run_id, None)
-            status, body = http("GET", GARMIN + DOWNLOAD + run_id, dict(auth, Accept="application/zip, application/x-zip-compressed, application/octet-stream"))
+            want = dict(auth, Accept="application/zip, application/x-zip-compressed, application/octet-stream")
+            status, body = http("GET", GARMIN + DOWNLOAD + run_id, want)
+            if status == 429:
+                # Garmin asked to wait: once a run, wait and ask for this file again.
+                with lock:
+                    first = not state["paused"]
+                    state["paused"] = True
+                if first:
+                    time.sleep(PAUSE_S)
+                    status, body = http("GET", GARMIN + DOWNLOAD + run_id, want)
             if status == 429 or status in (401, 403):
                 with lock:
                     state["stop"] = "garmin_slow_down" if status == 429 else "key_refused"
