@@ -1,0 +1,241 @@
+# First read
+
+Where the athlete stands, worked out by you from up to a year of their own recorded trainings.
+One chat, start to finish.
+
+You carry the original files from Garmin or from Strava's connector to the schedule, without
+opening them. The schedule unwraps and normalizes them and hands the year back week by week, small
+enough to read at once. The schedule counts; the thinking is yours: thresholds and zones, the load of every
+training, VO2max and the predictions. Your figures are saved in the schedule; your read is given in
+the chat, with the schedule's charts.
+
+What the athlete has when this chat ends:
+
+- every recorded training of the year held once, with its heart rate where they agreed to it;
+- thresholds with their zones and a VO2max for every week of the year that holds a training, a
+  load for every training and finish time ranges for today, each saved with a note naming the
+  recorded trainings it rests on, all telling one story;
+- a read of two minutes: three charts, a few lines under each, the year's weekly distance and
+  load, and three to five findings;
+- nothing to take on trust: every figure is one a tool answered or you saved, and every
+  "this rests on" is the note saved with it.
+
+Do only what is written here. Set nothing up and read no schedule. Ask the athlete only what
+step 1 asks, once, and after that nothing until the read is given.
+
+## 1. Ask once
+
+Call get_estimates. Then put what is open to the athlete in one message, and wait:
+
+- Heart rate, when heart_rate_consent is false: the question that set_heart_rate_consent gives,
+  in their language. Record the answer with that tool, yes or no, before anything else:
+  start_import opens only once the athlete has answered. A file that comes in before a yes loses
+  its heart rate. On a no, go on: the trainings come in without heart rate and you work nothing
+  out from heart rate (no zones in heart rate, no heart rates in the profile).
+- Body weight in kg, when the profile get_estimates gave holds none. They may leave it out; it
+  is saved only with a yes to heart rate.
+- The races and all-out efforts of the last year they remember: date, distance, and the time if
+  they know it. They may leave it out.
+
+## 2. Bring the trainings in
+
+You carry the files yourself, from the source to the schedule, without opening them; the schedule
+reads no source. That needs a place where you can run a command: your own sandbox in a chat (code
+execution), or the athlete's computer. Where you can run none, nothing is brought in: tell the
+athlete in two lines that bringing trainings in needs Claude on the web or the desktop with code
+execution on, or Claude Code on a computer, and go on only with what the schedule already holds.
+Never read a source's recorded data into the chat in its place.
+
+Call start_import once: it answers ticket, send_to, latest and garmin_key. Then look through your
+own tool list and this skill's folder for a source of recorded trainings.
+
+- Garmin: this skill's scripts/garmin_carry.py. When garmin_key is none or refused, first call
+  link_garmin_key: it shows the athlete a card to paste their Garmin key into, once. Tell them
+  in two lines that the key goes into the card, not into the chat (where no card shows: on the
+  website at link_at), and go on when they say it is done. Then run the script with python3:
+  --send-to and --ticket from start_import, --brief, and --from and --to for the last 365 days,
+  a few months a run, oldest first, and the same run again while its output says left is above 0.
+  One run at a time: wait for a run's output before you start the next, never two together. The
+  script fetches the key from the schedule with the ticket, reads Garmin and posts the files;
+  neither the key nor a file enters the chat. Its output says what was sent or not sent, and
+  carries owed; with --brief it prints no line of a training: the schedule gives the year back
+  in step 3.
+  - state no_key or key_refused: link_garmin_key, as above.
+  - state garmin_blocked or schedule_blocked: the place you run in may not reach the host the
+    output names. Tell the athlete to allow that host once (in Claude: Settings, Capabilities,
+    the websites code execution may reach), and go on when they say it is done.
+  - state busy: a run is still going; wait for it.
+  - state garmin_slow_down, or stopped_by: Garmin asked to wait. Go on with what is in, run the
+    rest once more later in this chat, and say in the read what is still missing.
+  - state ticket: the ticket ran out; call start_import again.
+  - not_sent with too_many: the day's 500 files are used. Go on with what is in and say in the
+    read from which date the rest comes in tomorrow, by the same run.
+  - not_sent with another reason (no_file: Garmin holds no file for that training): leave it
+    out and say in the read how many were left out and why.
+  Go on with Strava if that is connected.
+- Strava's own connector: list the last 365 days with its list tool (100 a call, by cursor). A
+  training whose elapsed_time in the list is 1,200 seconds or more: ask its streams tool for all
+  twelve streams (time, location, heart_rate, watts, cadence, distance, altitude,
+  velocity_smooth, grade_adjusted_speed, grade_smooth, moving, temp) with no resolution, so that
+  the host saves the answer to a file (it saves only a large one). Post that file as
+  start_import says, without opening it, with Strava's id, start_local and sport_type, and keep
+  each post's answer out of the chat but for its stored and its refusal. Several files may go
+  in one command, one post each. A shorter training: do not ask for
+  its streams and do not import it; it is in the read only by the list's figures. When a full
+  answer comes into the chat anyway, do not copy it out by hand: leave that training out of the
+  import and say so in the read; so for a post answered too_large. A ticket lasts 30 minutes.
+- A year is the most, not a target: with less recorded, read what there is. A race or all-out
+  effort the athlete named in step 1 that is older is brought in as well, by its date.
+- With both sources connected, bring both in. A training both hold is held once: the import answers
+  stored: same with the held training's line, and its also names the other source. Save one load per
+  line, never one for each source.
+- owed.heart_rate above 0 in an answer: that many trainings came in without their heart rate
+  before the athlete agreed to store it. A run over their dates brings them in again by itself.
+  Do that before you read, and say in the read how many still lack it.
+- Never ask for a key, a password or a token, and never open or print one.
+
+## 3. Read
+
+1. Call get_trends with by: "week" and blocks: 18, three times: first as it is, then with
+   until set to the day before the from that answer gave, and once more the same way. Together
+   they are the year week by week, counted by the schedule, in three answers small enough to
+   read, and they are what you work from: for each week and sport the trainings, the distance,
+   the time and the longest, and the best 1, 5, 20 and 60 minutes of that week, each with the
+   heart rate over that stretch and the training it came from. Say those sums as given; count
+   none of them again.
+2. Nothing held and nothing brought in: tell the athlete in two lines that there is nothing to
+   read yet, that /help/garmin/runs-to-your-assistant says how trainings come in, and stop.
+3. Call list_recorded for the last six weeks, without detail: it names each training's
+   laps_from. Then call get_recorded for the laps of the trainings the figures lean on, twenty at
+   the most, in this order until twenty are read: the trainings that hold the best 20 and 60
+   minutes of the year and of the last six weeks, the ones the athlete named in step 1, the
+   trainings of those six weeks whose laps_from is workout or manual, newest first, and one
+   that looks odd. Read the laps one by one: the best 5 minutes
+   of a training of repeats holds its rests, the laps do not. Ask for a series (every_s of 5 to
+   30) only where the laps leave a question. Do not skip this step for size: a figure of today
+   that rests on a training whose laps you did not read is not saved.
+4. Do not list the year with detail: "history": it is too large to read at once. Step 5 lists
+   it in its load form.
+5. Use only what was recorded: time, distance, heart rate, speed, power, cadence, elevation.
+   Never use a platform's own derived figures (zones, VO2max, load, status, predictions), and
+   never fill in a number you cannot see.
+
+## 4. Work it out
+
+How is yours; this skill gives no formula. Give every figure as a range, wide where the
+recordings are thin. Where they carry no figure, save none and say so.
+
+- Thresholds and zones for each sport and each measure the recordings carry, week by week: one
+  dated set for every week of the year that holds a training of that sport, oldest first, dated
+  on that week's Monday. Every week is the least; a handful of dates through a year is not a
+  first read. A week with a hard effort is read from it. A week without one is read from what
+  it holds (its best 20 and 60 minutes and the heart rate over them) set against the weeks
+  around it, with a wider range, and its note says so. Only a week with no training of the
+  sport gets none: the one before stays in force.
+- A load for every recorded training that is held, on one scale for every sport: 100 is one hour
+  at that sport's threshold, the threshold in force on the training's date. A training that is
+  not held gets no load. The schedule counts the seconds in each zone; you do not. A load is
+  worked out from those counted seconds, never from a training's average pace, distance or time.
+  A sport that takes no zones (strength, other) has no counted seconds: work its load out from
+  its time and, where it holds one, its average heart rate set against the threshold heart rate
+  of the athlete's main sport, and say so in its note.
+- VO2max for run and ride, with its low and high: one for every week that holds a training of
+  that sport, by the same rule as the thresholds.
+- Finish time ranges for today: for a runner 5 km, 10 km, half marathon and marathon.
+
+Before you save, set the figures of today side by side: the threshold, the VO2max and the finish
+times have to tell one story, and so do this week's and the weeks' before it. Where two of them
+disagree, one is wrong: find which from the recorded trainings, and do not save both.
+
+What a figure rests on is a recorded training, named by its date and what was run in it. Call
+one a race only when the athlete named it as one in step 1; otherwise say what was run: its
+date, distance and time. The schedule holds no race results and estimates nothing: never say
+that it does.
+
+## 5. Save
+
+In this order, with save_estimates; its description and input schema give the fields.
+
+1. Zones: every weekly set, oldest first, each with its threshold, up to 60 a call; first for
+   each sport that owed.zones names. Each method_note names the recorded trainings it rests on.
+2. The loads, a page at a time. Call list_recorded with detail: "load" and owed: true, from the
+   first day of the year you read: up to 100 lines, each with zones_s, the seconds the schedule
+   counted in each of your zones for that training, by measure. Work out the load of each line
+   from those seconds, one method for a sport, and save that page, up to 100 a call, by the run
+   of its line (either name of a training held once), before you read the next page from
+   next_from. Its sport, date and duration are the held training's. A load for a training that
+   is not held is refused: bring it in first. Send history_from in the first call and
+   read_through with every call. When owed.loads is still above 0 at the end, a training is
+   held from before the year: list with owed: true from an earlier date and save those too.
+3. VO2max, every dated value, oldest first, up to 60 a call, each with based_on.
+4. Predictions, each with based_on and a note that says what it rests on.
+5. The athlete profile, with set_profile: the highest heart rate you saw, the sports, the usual
+   week as the recordings show it, the sources, the weight the athlete gave or the one the
+   profile already holds (the call replaces the whole profile), and in note the races and
+   all-out efforts the athlete named in step 1, each with its date.
+
+When a call is refused, mend what it names and send it again; do not skip a training.
+
+## 6. The read
+
+Give the read in the athlete's language, in plain words, short enough to read in two minutes:
+about 400 words outside the tables, no table longer than eight rows, times as minutes and paces
+per km, never raw seconds. When it runs longer, cut it before you send it: three findings, and
+the lines under a chart down to what the chart does not already show.
+Each chart is one call of get_estimates with range: "1_year" and the chart named, also when
+your list of that tool's inputs shows no chart; it draws the chart in the chat. Call it, then
+write the lines that belong under it, from get_trends and from what you saved. Where no chart
+shows, the lines stand on their own; draw none yourself.
+
+First read the year by week once more, in the same three calls of get_trends as in step 3:
+now each week also holds its load, its seconds in low, medium and high, and fitness, fatigue
+and form at its end.
+
+1. What it rests on, in two lines: how many recorded trainings, from when to when, from which
+   source, how many still lack their heart rate (owed.heart_rate), and what is missing.
+2. chart: "fitness". Where the athlete stands today: fitness, fatigue and form. Then the year
+   week by week, from get_trends: the weekly distance and the weekly load, said as the
+   stretches of weeks that hold together (from which week to which, between how many km and
+   what load a week), the highest and the lowest week by their dates, and the last six weeks
+   one by one in a small table. Before settled_from the line is the average filling in from
+   nothing, not a change in the athlete: say so, and read no change into that stretch.
+3. chart: "vo2max". VO2max through the year, each value with its range: where it was lowest and
+   highest and where it is now. The thresholds of today with their zones in one small table,
+   and how each threshold moved through the year. The finish time ranges. Under each, the
+   recorded trainings it rests on, by date.
+4. chart: "intensity". How the time was spread over low, medium and high through the year, from
+   the weeks of get_trends: the share of each over the year and over the last six weeks.
+5. What you noticed: three to five findings of your own, things the recordings show that the
+   athlete may not know. Each names the recorded trainings and figures it rests on, and at
+   least one comes from laps, cadence, ascent or heart rate against speed, not from totals.
+   This part is yours: look for what is there, not for what a list expects. A finding holds
+   only as far as the recordings do. Set like against like: when you set trainings against each
+   other, say what was run in each, and leave out one with a hard part the others lack. A change
+   is one that holds over several weeks, never one training. Say "throughout" or "every" only
+   when it is true of each lap you read. Name no cause the recordings do not show.
+6. What to check: the three or four recorded trainings the figures lean on most, by date, and
+   how you read each. Ask the athlete to say when one was not run all out, or when a race is
+   missing; the figures that rest on it are then worked out again.
+7. One line: the figures are on the Estimates screen, and a save can be undone for 30 days.
+
+Every figure you say is one you saved or one a tool answered. Say what the recordings show; give
+no verdict on it and do not tell the athlete what to do about it.
+
+## After the read
+
+- Asked what a figure rests on: call get_estimates and answer from the note and based_on saved
+  with that figure. Do not answer from memory, and add nothing the note does not hold.
+- A saved figure changes only on recorded trainings that came in since it was saved, or on
+  something the athlete tells you. Say the saved figure, the new one and what changed it before
+  you save. Without one of the two, leave it as it is.
+
+## If something stops you
+
+- A figure shows up that you did not save in this chat (a load on a training you have not
+  saved, a zone set or a note that is not yours): another chat is writing to the schedule.
+  Save nothing more, tell the athlete what you saw, and ask which chat goes on.
+
+- The chat runs out: say how far you got. A next chat calls get_estimates first and carries on
+  after read_through.
+- A tool answers that heart rate may not be stored, or that the schedule is not available: say
+  so in one line and stop.

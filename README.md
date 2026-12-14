@@ -4,11 +4,18 @@ Skills for an AI assistant that works with [Pacado](https://pacado.run), the tra
 runner keeps with their assistant. A skill is a short text that tells the assistant how to do one
 job carefully. Pacado holds the schedule and runs no model; your assistant does the thinking.
 
-This repository holds one skill.
+This repository holds 5 skills.
 
-| Skill | What it does | Get it |
-|---|---|---|
-| [First read](skills/first-read/SKILL.md) | Your assistant reads up to a year of your recorded trainings from Garmin or Strava, works out your zones and thresholds, your VO2max, finish time ranges and a load for every training, saves them, and tells you where you stand. | [ZIP](https://pacado.run/en/help/skills/first-read/first-read.zip) · [page](https://pacado.run/en/help/skills/first-read) |
+| Skill | What it does | Say | Get it |
+|---|---|---|---|
+| [First read](skills/first-read/SKILL.md) | Your assistant reads up to a year of your recorded trainings from Garmin or Strava, works out your zones and thresholds, your VO2max, finish time ranges and a load for every training, saves them, and tells you where you stand. | "Give me my first read." | [ZIP](https://pacado.run/en/help/skills/first-read/first-read.zip) · [page](https://pacado.run/en/help/skills/first-read) |
+| [Plan](skills/plan/SKILL.md) | Your assistant reads your schedule and your own rules before it changes anything, writes workouts in the format your Garmin watch takes, keeps a reason with every change, and asks before it replaces more than a week. | "Change my schedule." | [ZIP](https://pacado.run/en/help/skills/plan/plan.zip) · [page](https://pacado.run/en/help/skills/plan) |
+| [Check in](skills/check-in/SKILL.md) | Your assistant brings in the trainings you recorded, sets them beside what was scheduled, reads a workout with repeats lap by lap, and records each outcome as it was run. | "Check in on my week." | [ZIP](https://pacado.run/en/help/skills/check-in/check-in.zip) · [page](https://pacado.run/en/help/skills/check-in) |
+| [Review](skills/review/SKILL.md) | Your assistant sets four-week blocks side by side, amounts, best efforts, load and the values it saved, and says what changed, what did not, and what the figures rest on. | "How did the last weeks go?" | [ZIP](https://pacado.run/en/help/skills/review/review.zip) · [page](https://pacado.run/en/help/skills/review) |
+| [Get started](skills/start/SKILL.md) | Your assistant finds out what is done already and leads you through the rest, one step at a time: the first read, the first schedule, then check-ins and reviews at set times. | "Get me started." | [ZIP](https://pacado.run/en/help/skills/start/start.zip) · [page](https://pacado.run/en/help/skills/start) |
+
+New here? Get started holds the others as its steps and takes them in order. The plugin and the
+command line below bring every skill at once.
 
 ## What is a first read?
 
@@ -46,13 +53,14 @@ You do not need a GitHub account for any of these.
 
 ### Claude, by a download
 
-1. Download [first-read.zip](https://pacado.run/en/help/skills/first-read/first-read.zip).
+1. Download a skill's ZIP from the table above, for the first read
+   [first-read.zip](https://pacado.run/en/help/skills/first-read/first-read.zip).
 2. In Claude, open **Customize**, then **Skills**.
 3. Choose **+**, then **Upload a skill**, and upload the ZIP.
 4. Switch **Code execution and file creation** on under **Settings**, then **Capabilities**.
    Skills need it.
 
-Then say: "Give me my first read."
+Then say the skill's sentence from the table, for the first read: "Give me my first read."
 
 Use the link above, not the green **Code** button's "Download ZIP" on this page. That one packs
 the whole repository, and Claude takes one skill per ZIP.
@@ -60,8 +68,8 @@ the whole repository, and Claude takes one skill per ZIP.
 ### Claude, as a plugin
 
 Where your Claude shows plugins, add this repository as a marketplace by its address,
-`pacadoruns/skills`, and install the plugin `pacado`. It brings the Pacado connector and the
-skill together. In Claude Code:
+`pacadoruns/skills`, and install the plugin `pacado`. It brings the Pacado connector and
+every skill here together. In Claude Code:
 
 ```
 /plugin marketplace add pacadoruns/skills
@@ -70,8 +78,9 @@ skill together. In Claude Code:
 
 ### ChatGPT, or any other assistant
 
-A skill is plain text. Open [SKILL.md](https://pacado.run/en/help/skills/first-read/SKILL.md) and paste it into a Project's
-instructions, or wherever the assistant keeps lasting instructions, or at the start of a chat.
+A skill is plain text. Open its SKILL.md, for the first read
+[SKILL.md](https://pacado.run/en/help/skills/first-read/SKILL.md), and paste it into a Project's instructions, or wherever the
+assistant keeps lasting instructions, or at the start of a chat.
 
 ### Without installing anything
 
