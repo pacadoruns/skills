@@ -51,13 +51,11 @@ In a scheduled run nobody answers. Ask nothing; record only what the recorded tr
 leave what is not clear unchecked and name it, so the athlete settles it in a chat. Never mark a
 workout missed and never fill in how it felt.
 
-A scheduled run ends where nobody reads it. Call get_messages once when you set the routine up.
-When it answers channels, the athlete has the premium subscription: ask whether the lines of
-each scheduled run should reach them by email or WhatsApp, and on a yes add this to the run's
-prompt: "Send me those lines with send_message." A scheduled run then sends its lines as one
-message, starts by reading get_messages for what the athlete wrote back since the last run, and
-treats that as the athlete's answer in the chat. When get_messages answers not_allowed, the
-lines stay in the chat; say that once and leave it there.
+Where the lines of a scheduled run end up depends on where you run. When you are an assistant
+that tells the athlete itself when a run is done (Claude Duet posts in its thread, ChatGPT tells
+them that a task ran), the lines reach them there: end the run with them, and take what the
+athlete answers there as a chat. Say once, when you set the routine up, where the lines will
+come. When you have no way to reach the athlete, say that the lines of each run wait in its chat.
 
 ## 4. The end
 
