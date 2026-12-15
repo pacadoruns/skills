@@ -34,7 +34,8 @@ It is a look back and nothing else. It plans nothing, and it writes nothing to t
 
 When another connector of the athlete's own is at hand that holds the same trainings, such as
 Strava's, you may read from it what the schedule does not hold: where a training was, the
-athlete's own titles, the shoes. Name it as a source on the last card. Take no sum from it.
+athlete's own titles, the shoes. Take no sum from it, and keep its name off the cards: name it
+in your reply, as a source.
 
 ## 2. Count
 
@@ -72,8 +73,8 @@ moved forward. In this order, as far as the figures are there:
 7. Each race in the stretch: its name and date, and what was recorded that day.
 8. Best efforts, window by window, against the stretch before.
 9. This year against the same dates of the year before, when rule 2 allows it.
-10. From another source, when one was read: places, shoes, the athlete's own titles.
-11. The year on one card, with the sources and the dates under it.
+10. Places, shoes and the athlete's own titles, when another connector gave them.
+11. The year on one card, with the dates under it and the credit of section 5.
 
 ## 4. Say it
 
@@ -111,6 +112,16 @@ The page wears the schedule's own look, so it reads as a page of the athlete's t
   before, is #E1B091. No other hue, no gradient, no shadow, no picture that is not drawn from
   the figures.
 - Lines are one pixel. Corners are square, or round all the way for a button.
+
+The story is the athlete's, and the schedule tells it. The schedule's name is the name of the
+connector these tools belong to, as your list of connectors shows it; write it exactly so.
+
+- Each card carries that name, small, in the serif, in a top corner.
+- The last card ends with a credit under a hairline: the name, then "Made with Your year, one of
+  the free and open skills of" and the name, "for your own assistant." Add the address of the
+  skills only when you know it for certain, from where this skill was installed; never guess one.
+- No card names another app, a watch maker or a source of the trainings, and none uses another
+  app's own words for its counts. What came from where goes in your reply.
 
 When the athlete wants to send the story to someone, make each card an image as well where you
 can, in the shape of a phone screen and without the buttons: a chat app shows those at once, and
