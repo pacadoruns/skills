@@ -4,7 +4,7 @@ Skills for an AI assistant that works with [Pacado](https://pacado.run), the tra
 runner keeps with their assistant. A skill is a short text that tells the assistant how to do one
 job carefully. Pacado holds the schedule and runs no model; your assistant does the thinking.
 
-This repository holds 6 skills.
+This repository holds 7 skills.
 
 | Skill | What it does | Say | Get it |
 |---|---|---|---|
@@ -13,6 +13,7 @@ This repository holds 6 skills.
 | [Check in](skills/check-in/SKILL.md) | Your assistant brings in the trainings you recorded, sets them beside what was scheduled, reads a workout with repeats lap by lap, and records each outcome as it was run. | "Check in on my week." | [ZIP](https://pacado.run/en/help/skills/check-in/check-in.zip) · [page](https://pacado.run/en/help/skills/check-in) |
 | [Analyze a training](skills/analyze/SKILL.md) | Your assistant finds out which workout a training really was, also when you swapped days, reads it lap by lap against that workout, your race goal and earlier trainings of its kind, and draws it. | "How did my training go yesterday?" | [ZIP](https://pacado.run/en/help/skills/analyze/analyze.zip) · [page](https://pacado.run/en/help/skills/analyze) |
 | [Review](skills/review/SKILL.md) | Your assistant sets four-week blocks side by side, amounts, best efforts, load and the values it saved, and says what changed, what did not, and what the figures rest on. | "How did the last weeks go?" | [ZIP](https://pacado.run/en/help/skills/review/review.zip) · [page](https://pacado.run/en/help/skills/review) |
+| [Your year](skills/year/SKILL.md) | Your assistant counts your year of recorded trainings, the distance, the time, the weeks, your weekdays and hours, the longest day, your races and best efforts, and tells it as a story of cards, one figure a card. | "Show me my year in training." | [ZIP](https://pacado.run/en/help/skills/year/year.zip) · [page](https://pacado.run/en/help/skills/year) |
 | [Get started](skills/start/SKILL.md) | Your assistant finds out what is done already and leads you through the rest, one step at a time: the first read, the first schedule, then check-ins and reviews at set times. | "Get me started." | [ZIP](https://pacado.run/en/help/skills/start/start.zip) · [page](https://pacado.run/en/help/skills/start) |
 
 New here? Get started holds the others as its steps and takes them in order. The plugin and the

@@ -1,0 +1,108 @@
+---
+name: year
+description: "Use when the athlete asks for their year in training: a year in review, a recap, their running year or a 'wrapped'. Reads the year's recorded trainings, races and best efforts from the schedule connector, counts them, and tells the year as a story of cards, one figure a card, as a page where the assistant can make one."
+---
+
+# Your year
+
+The athlete's year of training as a story of cards: one figure a card, a short line under it, in
+the manner of the year recaps that music and sports apps send in December. Use it when the
+athlete asks for their year, a year in review, a recap or a "wrapped".
+
+It is a look back and nothing else. It plans nothing, and it writes nothing to the schedule.
+
+## 1. Read
+
+1. Call get_briefing. Keep today, recorded.held, recorded.first and recorded.latest.
+2. Set the stretch: 1 January of this year to today, unless the athlete names another. It never
+   starts before recorded.first. When it starts later than the athlete asked, or recorded.held is
+   0, say so first; with nothing held, say that their recorded trainings have to come in first,
+   which the first read does, and stop.
+3. Call list_recorded with from and to for the stretch, in parts of three months. Where an
+   answer says more: true, it was cut: ask for that part again in shorter parts. Each line is one
+   training: sport, date, start, duration_s and distance_m. This list is the one source of every
+   sum on the cards.
+4. Call get_trends with blocks 13, and until set to the last day of the stretch when that is not
+   today. It gives the best 1, 5, 20 and 60 minutes of each four-week block per sport, each with
+   its date. Thirteen blocks are 52 weeks: keep the bests dated inside the stretch, and say on
+   the card which dates they cover when that is a day or two short of it. For the stretch
+   before, call it once more with until set to the day before the stretch starts.
+5. Call get_schedule with detail: "outline". It gives all races. Keep the ones dated inside the
+   stretch: name, date and distance. What was run there is the recorded training of that date.
+6. For the three or four trainings a card is about (the longest, the one on a race day, the one
+   that holds a best effort), call get_recorded, so the card can say more than a total.
+
+When another connector of the athlete's own is at hand that holds the same trainings, such as
+Strava's, you may read from it what the schedule does not hold: where a training was, the
+athlete's own titles, the shoes. Name it as a source on the last card. Take no sum from it.
+
+## 2. Count
+
+Count with code when you can run it, and by hand twice when you cannot. From the list, per sport
+and over all sports:
+
+- trainings, distance, duration; the average distance of a training;
+- days with a training, of the days in the stretch; days with two or more; the longest run of
+  days in a row with one;
+- per week (Monday to Sunday) and per month: distance and trainings; the week and the month with
+  the most, and the week with the least;
+- per weekday: trainings; per hour of the day: starts;
+- the longest training by distance and the longest by duration; how many trainings went over a
+  round mark of the sport, such as a half marathon for a runner.
+
+From the trends: per window the best of the stretch, with its date, and beside it the best of
+the same window in the stretch before, when trainings are held that far back.
+
+Set against the year before only when the held trainings cover the same dates of that year, and
+then the same dates only: 1 January to 14 December against 1 January to 14 December.
+
+## 3. Pick the cards
+
+Ten to fourteen cards. Each holds one figure the athlete can check and at most three small ones
+under it. A card that would be dull for this athlete is left out; a figure that surprises is
+moved forward. In this order, as far as the figures are there:
+
+1. The cover: the stretch, and three things of the year in one line.
+2. Distance, with a picture of how far that is: a straight line on the map from where they live
+   to a city about that far, with the true distance of that line beside it.
+3. Time, said in days as well.
+4. The weeks as bars, with the biggest week named and the race weeks marked.
+5. The rhythm: the weekday they train most and the one they train least, and the hours.
+6. The longest day, with what get_recorded shows of it.
+7. Each race in the stretch: its name and date, and what was recorded that day.
+8. Best efforts, window by window, against the stretch before.
+9. This year against the same dates of the year before, when rule 2 allows it.
+10. From another source, when one was read: places, shoes, the athlete's own titles.
+11. The year on one card, with the sources and the dates under it.
+
+## 4. Say it
+
+- The athlete's own words lead where you have them: a title they wrote, a note on a workout.
+  Quote them exactly and add nothing to them.
+- Say a figure and what it is set against, and leave the cheering to the athlete. No grade and
+  no medal words. A year with less in it than the one before is said as plainly as one with more.
+- A best effort is the best that was recorded in a stretch of minutes, inside any training. It
+  is not a race result and not a personal record: call it "your fastest 20 minutes of the year".
+- A comparison picture is a picture. Give the real distance of the thing compared with, and say
+  how far off it is.
+- Leave out what a card would have to guess at: why a month was thin, what a title about
+  something other than training means, how the athlete felt.
+- Other sports get their own card when they hold more than a tenth of the hours; under that, a
+  line on the time card.
+
+## 5. Make it
+
+When you can make a page the athlete opens (an artifact, a canvas, an HTML file): one page, one
+card a screen, moved through with a swipe, the arrow keys and two buttons, with a row of marks
+that shows which card is open. Large figures, a colour block a card, bars drawn from the counted
+figures on one scale a chart. It reads on a phone. Every card is complete without motion.
+
+When you cannot, write the cards as short blocks of text, in the same order, with a line between
+them.
+
+Then say in two lines what the page rests on: how many trainings, from when to when, and which
+figures came from which source. Offer one thing only: the same for another stretch.
+
+Every figure comes from a tool's answer or is counted here from such figures. Fill in none.
+
+If a tool answers that the schedule is not available, say so in one line and stop.
