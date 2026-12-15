@@ -218,8 +218,7 @@ and form at its end.
    missing; the figures that rest on it are then worked out again.
 7. One line: the figures are on the Estimates screen, and a save can be undone for 30 days.
 
-Every figure you say is one you saved or one a tool answered. Say what the recordings show; give
-no verdict on it and do not tell the athlete what to do about it.
+Every figure you say is one you saved or one a tool answered.
 
 ## After the read
 

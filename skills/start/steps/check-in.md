@@ -51,8 +51,7 @@ what the athlete tells you.
    - feel, 1 (very light) to 5 (all out), only as the athlete said it. Ask once how the workouts
      felt when they have not said; never fill it in from the figures.
 5. Tell the athlete what you recorded: for a workout with steps, each repeat as it was run next
-   to what the workout asked, in a few lines. Say figures only as the laps give them. Do not
-   grade it.
+   to what the workout asked, in a few lines. Say figures only as the laps give them.
 
 Outcomes are for workouts dated today or earlier. status none clears an outcome.
 

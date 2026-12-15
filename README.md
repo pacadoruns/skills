@@ -34,7 +34,6 @@ The skill is strict about evidence:
 - It never uses or copies Garmin's or Strava's own derived figures: their zones, VO2max, load,
   status or predictions.
 - It never fills in a number it cannot see, and it gives every figure as a range.
-- It does not tell you what to do about a number, and it gives no verdict on one.
 
 More on [the skill's page](https://pacado.run/en/help/skills/first-read).
 
