@@ -4,13 +4,14 @@ Skills for an AI assistant that works with [Pacado](https://pacado.run), the tra
 runner keeps with their assistant. A skill is a short text that tells the assistant how to do one
 job carefully. Pacado holds the schedule and runs no model; your assistant does the thinking.
 
-This repository holds 5 skills.
+This repository holds 6 skills.
 
 | Skill | What it does | Say | Get it |
 |---|---|---|---|
 | [First read](skills/first-read/SKILL.md) | Your assistant reads up to a year of your recorded trainings from Garmin or Strava, works out your zones and thresholds, your VO2max, finish time ranges and a load for every training, saves them, and tells you where you stand. | "Give me my first read." | [ZIP](https://pacado.run/en/help/skills/first-read/first-read.zip) · [page](https://pacado.run/en/help/skills/first-read) |
 | [Plan](skills/plan/SKILL.md) | Your assistant reads your schedule and your own rules before it changes anything, writes workouts in the format your Garmin watch takes, keeps a reason with every change, and asks before it replaces more than a week. | "Change my schedule." | [ZIP](https://pacado.run/en/help/skills/plan/plan.zip) · [page](https://pacado.run/en/help/skills/plan) |
 | [Check in](skills/check-in/SKILL.md) | Your assistant brings in the trainings you recorded, sets them beside what was scheduled, reads a workout with repeats lap by lap, and records each outcome as it was run. | "Check in on my week." | [ZIP](https://pacado.run/en/help/skills/check-in/check-in.zip) · [page](https://pacado.run/en/help/skills/check-in) |
+| [Analyze a training](skills/analyze/SKILL.md) | Your assistant finds out which workout a training really was, also when you swapped days, reads it lap by lap against that workout, your race goal and earlier trainings of its kind, and draws it. | "How did my training go yesterday?" | [ZIP](https://pacado.run/en/help/skills/analyze/analyze.zip) · [page](https://pacado.run/en/help/skills/analyze) |
 | [Review](skills/review/SKILL.md) | Your assistant sets four-week blocks side by side, amounts, best efforts, load and the values it saved, and says what changed, what did not, and what the figures rest on. | "How did the last weeks go?" | [ZIP](https://pacado.run/en/help/skills/review/review.zip) · [page](https://pacado.run/en/help/skills/review) |
 | [Get started](skills/start/SKILL.md) | Your assistant finds out what is done already and leads you through the rest, one step at a time: the first read, the first schedule, then check-ins and reviews at set times. | "Get me started." | [ZIP](https://pacado.run/en/help/skills/start/start.zip) · [page](https://pacado.run/en/help/skills/start) |
 

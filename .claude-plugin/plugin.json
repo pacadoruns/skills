@@ -2,7 +2,7 @@
   "name": "pacado",
   "displayName": "Pacado",
   "version": "0.1.0",
-  "description": "Skills for an AI assistant that works with Pacado, a runner's training schedule: get started, a first read of up to a year of recorded trainings from Garmin or Strava, plan, check in and review.",
+  "description": "Skills for an AI assistant that works with Pacado, a runner's training schedule: get started, a first read of up to a year of recorded trainings from Garmin or Strava, plan, check in, analyze a training and review.",
   "author": {
     "name": "Pacado",
     "url": "https://pacado.run"

@@ -22,7 +22,10 @@ what the athlete tells you.
    A run held before (already_held above 0) is in list_recorded. Where you can run no command,
    or this skill's folder holds no script, read the runs from Strava's connector in the chat, or
    ask the athlete.
-3. Match each run to a workout by date and sport. For a workout with steps, call get_recorded for
+3. Match each run to a workout by date and sport. When the laps do not have the shape of that
+   day's workout, look at the other workouts of the days around it before you match: days get
+   swapped without a word. Found there: ask the athlete, on their yes save both with save_workouts,
+   each with its own id and the other's date, and only then record. For a workout with steps, call get_recorded for
    that run once, for what the line lacks: its laps, and lines_up, which names the workout and
    carries the step_results. Read the laps one by one. The average of the whole run says nothing
    about a workout with steps: do not save it or say it as the pace of the work. When a match is
