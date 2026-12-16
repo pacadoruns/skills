@@ -100,23 +100,24 @@ reads on a phone. Every card is complete without motion.
 
 The page wears the schedule's own look, so it reads as a page of the athlete's training log:
 
-- Warm paper and one accent. Paper #F2EDE3, a lighter surface #FAF6EE, ink #1A1814, quiet
-  text #5C574D, hairlines #E0D8C8, and clay #B24218 as the only accent.
-- Every figure and every heading in the serif, Instrument Serif, at weight 400, in sentence case and
-  never in capitals; labels and running text in Geist. A small label above a figure is the
-  one place for capitals.
-- Most cards are paper or surface with the main figure in clay. For rhythm, a few cards change
-  ground: a clay card with text in #FFFDF8, a sand card #EBD3C1, and for the longest day or a
-  race a night card, #131210 with text #EFE9DD and the accent #EC7F53.
-- Bars are ink, and the one bar a card is about is clay. A second series, such as the year
-  before, is #E1B091. No other hue, no gradient, no shadow, no picture that is not drawn from
+- A white page and flat blocks of one colour. Page #FFFFFF, a pale ground #F3F6EC, ink
+  #163B22, quiet text #4F6A56, hairlines #E3E9DA. Green #6DB33F is the colour of
+  the story; text on it is ink.
+- One family for everything, Archivo: figures and headings very heavy and set tight, in
+  sentence case and never in capitals; labels and running text regular. Without that family, the
+  heaviest plain sans the page has.
+- For rhythm, cards change ground: white, pale, green, light blue #BFE3F2 for the longest
+  day, gold #FFC93C for a race, and one night card, #0F1E14 with text #EEF3E6 and
+  the accent #9FD356. Text on every coloured card is ink, never white and never grey.
+- Bars are ink, and the one bar a card is about is #3B7A22. A second series, such as the year
+  before, is #A9D583. No other hue, no gradient, no shadow, no picture that is not drawn from
   the figures.
-- Lines are one pixel. Corners are square, or round all the way for a button.
+- Corners are generously round, and round all the way for a button.
 
 The story is the athlete's, and the schedule tells it. The schedule's name is the name of the
 connector these tools belong to, as your list of connectors shows it; write it exactly so.
 
-- Each card carries that name, small, in the serif, in a top corner.
+- Each card carries that name, small and heavy, in a top corner.
 - The last card ends with a credit under a hairline: the name, then "Made with Your year, one of
   the free and open skills of" and the name, "for your own assistant." Add the address of the
   skills only when you know it for certain, from where this skill was installed; never guess one.
