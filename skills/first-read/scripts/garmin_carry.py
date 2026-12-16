@@ -53,6 +53,9 @@ LOCK = os.environ.get("CARRY_LOCK", "").strip() or os.path.join(tempfile.gettemp
 LOCK_STALE_S = 600
 # When Garmin asks to wait, the run waits this long once and tries that file again before it stops.
 PAUSE_S = float(os.environ.get("CARRY_PAUSE_S", "20"))
+# The schedule's own fault, not a file's: the run waits and sends once more, and stops after this many files.
+UNAVAILABLE = "unavailable"
+UNAVAILABLE_MAX = 3
 
 
 class Blocked(Exception):
@@ -152,12 +155,23 @@ def refusal_of(status, body):
         refused = json.loads(body.decode("utf-8", "replace")).get("refused")
     except Exception:
         refused = None
-    return refused if isinstance(refused, str) else "schedule_refused_%d" % status
+    if isinstance(refused, str):
+        return refused
+    return UNAVAILABLE if status >= 500 else "schedule_refused_%d" % status
+
+
+def ask(url, headers, body):
+    """One post to the schedule; when the fault is the schedule's own, once more after a wait."""
+    status, answer = http("POST", url, headers, body)
+    if status >= 500:
+        time.sleep(PAUSE_S)
+        status, answer = http("POST", url, headers, body)
+    return status, answer
 
 
 def schedule(send_to, ticket, path, payload):
-    status, body = http(
-        "POST", send_to + path, {"Authorization": "Bearer " + ticket, "Content-Type": "application/json"}, json.dumps(payload).encode("utf-8")
+    status, body = ask(
+        send_to + path, {"Authorization": "Bearer " + ticket, "Content-Type": "application/json"}, json.dumps(payload).encode("utf-8")
     )
     if status != 200:
         return None, refusal_of(status, body)
@@ -265,7 +279,7 @@ def main():
         # 5. Download each file from Garmin and post it, unopened, to the import.
         now = wanted[:limit]
         lock = threading.Lock()
-        state = {"stop": None, "chars": 0, "owed": None, "paused": False}
+        state = {"stop": None, "chars": 0, "owed": None, "paused": False, "unavailable": 0}
 
         def one(run_id):
             try:
@@ -302,8 +316,7 @@ def main():
                 return ("not_sent", run_id, "no_file")
             if len(fit) > FILE_MAX:
                 return ("not_sent", run_id, "too_large")
-            status, body = http(
-                "POST",
+            status, body = ask(
                 send_to,
                 {"Authorization": "Bearer " + a.ticket, "Content-Type": "application/octet-stream", "x-recorded-source": SOURCE, "x-recorded-id": run_id},
                 fit,
@@ -313,6 +326,12 @@ def main():
                 if refused in ("ticket", "locked", "too_many"):
                     with lock:
                         state["stop"] = refused
+                elif refused == UNAVAILABLE:
+                    # One file may be the cause itself, so the run goes on; several mean the schedule is down.
+                    with lock:
+                        state["unavailable"] += 1
+                        if state["unavailable"] >= UNAVAILABLE_MAX:
+                            state["stop"] = refused
                 return ("not_sent", run_id, refused)
             answer = json.loads(body.decode("utf-8", "replace"))
             line = answer.get("line") if isinstance(answer.get("line"), dict) else {"sport": answer.get("sport"), "date": answer.get("date")}

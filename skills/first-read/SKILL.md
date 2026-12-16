@@ -70,11 +70,14 @@ own tool list and this skill's folder for a source of recorded trainings.
     output names. Tell the athlete to allow that host once (in Claude: Settings, Capabilities,
     the websites code execution may reach), and go on when they say it is done.
   - state busy: a run is still going; wait for it.
-  - state garmin_slow_down, or stopped_by: Garmin asked to wait. Go on with what is in, run the
+  - state or stopped_by garmin_slow_down: Garmin asked to wait. Go on with what is in, run the
     rest once more later in this chat, and say in the read what is still missing.
   - state ticket: the ticket ran out; call start_import again.
   - not_sent with too_many: the day's 500 files are used. Go on with what is in and say in the
     read from which date the rest comes in tomorrow, by the same run.
+  - state, stopped_by or not_sent unavailable: the schedule had a fault, the files are fine. Wait
+    a minute and do the same run again. Still so after two more: go on with what is in, and say
+    in the read which dates are missing.
   - not_sent with another reason (no_file: Garmin holds no file for that training): leave it
     out and say in the read how many were left out and why.
   Go on with Strava if that is connected.

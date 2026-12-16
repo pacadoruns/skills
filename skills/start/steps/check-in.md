@@ -17,7 +17,8 @@ what the athlete tells you.
    garmin_blocked or schedule_blocked, the athlete allows the host it names once in their
    assistant's settings. From Strava's connector: post the file as start_import's description
    says. Either way the answer says whether each run was accepted (sent or stored, or not_sent
-   or refused with a reason) and holds its line, as the schedule now holds it: its sport, date,
+   or refused with a reason; unavailable: the schedule had a fault, send it again in a minute)
+   and holds its line, as the schedule now holds it: its sport, date,
    distance and duration; it also carries owed. Work from that line; do not list the run again.
    A run held before (already_held above 0) is in list_recorded. Where you can run no command,
    or this skill's folder holds no script, read the runs from Strava's connector in the chat, or
