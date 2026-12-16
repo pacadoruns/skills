@@ -1,13 +1,13 @@
 ---
-name: year
-description: "Use when the athlete asks for their year in training: a year in review, a recap, their running year or a 'wrapped'. Reads the year's recorded trainings, races and best efforts from the schedule connector, counts them, and tells the year as a story of cards, one figure a card, as a page where the assistant can make one."
+name: wrapped
+description: "Use when the athlete asks for their year in training: a wrapped, a year in review, a recap or their running year. Reads the year's recorded trainings, races and best efforts from the schedule connector, counts them, and tells the year as a story of cards, one figure a card, as a page in the schedule's own look where the assistant can make one."
 ---
 
-# Your year
+# Wrapped
 
-The athlete's year of training as a story of cards: one figure a card, a short line under it, in
-the manner of the year recaps that music and sports apps send in December. Use it when the
-athlete asks for their year, a year in review, a recap or a "wrapped".
+The athlete's year of training, wrapped: a story of cards, one figure a card, a short line under
+it, in the manner of the year recaps that music and sports apps send in December. Use it when the
+athlete asks for their year, a wrapped, a year in review or a recap.
 
 It is a look back and nothing else. It plans nothing, and it writes nothing to the schedule.
 
@@ -98,27 +98,47 @@ card a screen, moved through with a swipe, the arrow keys and two buttons, with 
 that shows which card is open. Bars are drawn from the counted figures, on one scale a chart. It
 reads on a phone. Every card is complete without motion.
 
-The page wears the schedule's own look, so it reads as a page of the athlete's training log:
+The page wears the schedule's own look, so it reads as a page of the athlete's training log, and
+the schedule's figure is on it:
 
 - A white page and flat blocks of one colour. Page #FFFFFF, a pale ground #F3F6EC, ink
   #163B22, quiet text #4F6A56, hairlines #E3E9DA. Green #6DB33F is the colour of
-  the story; text on it is ink.
+  the story.
 - One family for everything, Archivo: figures and headings very heavy and set tight, in
   sentence case and never in capitals; labels and running text regular. Without that family, the
   heaviest plain sans the page has.
-- For rhythm, cards change ground: white, pale, green, light blue #BFE3F2 for the longest
-  day, gold #FFC93C for a race, and one night card, #0F1E14 with text #EEF3E6 and
-  the accent #9FD356. Text on every coloured card is ink, never white and never grey.
+- For rhythm, cards change ground, and each card takes all three of its colours from one line:
+  - the cover: ground #6DB33F, shape #FBF0A6, text #163B22;
+  - the longest day: ground #BFE3F2, shape #163B22, text #163B22;
+  - a race: ground #FFC93C, shape #163B22, text #163B22;
+  - the best efforts: ground #FF7350, shape #FFFFFF, text #163B22;
+  - the year against the year before: ground #9FD356, shape #163B22, text #163B22;
+  - a card of another sport: a ride ground #35B8A8, shape #FBF0A6, text #163B22; a swim ground #1F5F9E, shape #FBF0A6, text #FFFFFF; strength ground #163B22, shape #9FD356, text #FFFFFF;
+  - the other cards: ground white or pale, shape #4C8F27, text ink;
+  - the last card, the one night card: ground #0F1E14, shape #9FD356, text #EEF3E6.
+
+  Quiet text stands only on white and pale cards. A colour says what a card is about, never how
+  well it went.
+- The figure comes from the file figure.md beside this skill: one shape with a round stone, an
+  outline for each pose and the card each is for. On the cards named there he stands large, on
+  the ground line of the card; in the corner of every card he is small, in the logo pose, beside
+  the name. Draw him only from those outlines. He says nothing: no line is his, and he never
+  stands beside a figure as a cheer. He is the same on a thin year as on a full one.
+- On the cover he leaves a row of small dots on the ground line behind him, in his shape colour,
+  as if from the landings of a run. They are drawing: no number is read from them.
+- Motion is a bonus. When the page moves, he runs in once on the cover, leaving the dots, and
+  stands still; on the other cards he stands. With reduced motion nothing moves.
 - Bars are ink, and the one bar a card is about is #3B7A22. A second series, such as the year
-  before, is #A9D583. No other hue, no gradient, no shadow, no picture that is not drawn from
-  the figures.
+  before, is #A9D583. No other hue, no gradient, no shadow, and no picture that is not the figure
+  or drawn from the figures.
 - Corners are generously round, and round all the way for a button.
 
 The story is the athlete's, and the schedule tells it. The schedule's name is the name of the
 connector these tools belong to, as your list of connectors shows it; write it exactly so.
 
-- Each card carries that name, small and heavy, in a top corner.
-- The last card ends with a credit under a hairline: the name, then "Made with Your year, one of
+- Each card carries that name, small and heavy, in a top corner, beside the figure in the logo
+  pose.
+- The last card ends with a credit under a hairline: the name, then "Made with Wrapped, one of
   the free and open skills of" and the name, "for your own assistant." Add the address of the
   skills only when you know it for certain, from where this skill was installed; never guess one.
 - No card names another app, a watch maker or a source of the trainings, and none uses another
