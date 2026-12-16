@@ -103,7 +103,7 @@ Link your own Garmin key once at Pacado. With this skill, Claude fetches your re
 from Garmin itself, hands each file to Pacado unopened, and reads them back lap by lap. Pacado
 never reads from Garmin. It works in Claude on the web and the desktop app with code execution
 on, after you allow two websites once, and in Claude Code. The steps are on
-[Link your Garmin data to Claude](https://pacado.run/en/help/garmin/runs-to-your-assistant).
+[Connect Garmin to Claude](https://pacado.run/en/help/garmin/runs-to-your-assistant).
 
 ### Can an assistant work out my heart rate zones and VO2max from my own trainings?
 
@@ -115,7 +115,7 @@ Pacado stores the figures as given, with a note on how each was worked out.
 
 In Claude, through Strava's own connector, whose trainings your assistant carries to Pacado
 where it can run a command. See
-[Link your Strava data to your assistant](https://pacado.run/en/help/garmin/strava-to-your-assistant).
+[Connect Strava to Claude](https://pacado.run/en/help/garmin/strava-to-your-assistant).
 
 ### Is Pacado a coach?
 
