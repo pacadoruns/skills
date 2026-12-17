@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Use when the athlete is new or asks to get started or set everything up: find out what is done already, then lead them through the first read, the first schedule, and scheduled check-ins and reviews, one step at a time."
+description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Help me op weg.\"): check the setup and show what is left on the website, then lead them through the first read, the first schedule, and scheduled check-ins and reviews, one step at a time."
 ---
 
 # Get started
@@ -9,6 +9,27 @@ From nothing to a running routine: a first read of where the athlete stands, a f
 and the check-ins that keep the schedule true. This skill sets the order and nothing else. Each
 step is a file in this skill's steps folder. When you reach a step, read its file in full and
 follow it exactly; where a step file says "this skill", it means this one.
+
+## Before step 0: the setup
+
+Ask for nothing that belongs on the website: no key, no password, no payment. Name no price, and
+give no address but the one get_setup gives. Name a step as its card does: sign_up by sign_up_label
+when there is one.
+
+1. No schedule tools among yours (no get_briefing): the schedule connector, Pacado, is
+   not connected. Say so in two lines, by that name: it is connected in Claude under Customize,
+   then Connectors, or on the plugin's page; in Claude Code with /mcp; in ChatGPT on the plugin's
+   page. Signing in there makes the account; then the athlete says "Get me started." again. Stop
+   there.
+2. Call get_setup. When there is no such tool (an older tool list), go on at step 0.
+3. schedule is not_open: its card shows the athlete the steps and what is left. Say one line:
+   the rest is done on the website, at continue_at when it is there, else line as it is, and when
+   it is done they say "Get me started." here. Stop and wait. When the athlete is back (done,
+   "Get me started." again, or "Start my first read."), call get_setup again and go by that answer.
+4. schedule is ended: say line, and stop.
+5. schedule is open: go on at step 0. When next is not null, name that step once, in one line, as
+   something the athlete does on the website, at continue_at when it is there; it is not one of
+   this skill's steps, and the first read starts all the same.
 
 ## 0. Where the athlete is
 
@@ -20,7 +41,7 @@ Call get_briefing. It says what is there already:
   step 2.
 - Both are there: start at step 3.
 
-Tell the athlete in two lines which steps are done and which are left. Do not do a finished step
+Tell the athlete in two lines which of steps 1 to 3 below are done and which are left; say nothing of the website's setup here. Do not do a finished step
 again unless the athlete asks.
 
 ## 1. The first read
@@ -61,5 +82,7 @@ come. When you have no way to reach the athlete, say that the lines of each run 
 
 Tell the athlete in a few lines what is set up, what runs when, and the sentences that start
 each step by hand: "Check in on my week.", "How did the last weeks go?", "Change my schedule."
+When Analyze a training or Wrapped is not among your skills, say in one line that they come with
+the Pacado plugin; nothing in this chat can install them.
 
 If a tool answers that the schedule is not available, say so in one line and stop.
