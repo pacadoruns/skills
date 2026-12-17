@@ -14,11 +14,12 @@ what the athlete tells you.
 1. Call get_schedule. Its unchecked list holds the past workouts without an outcome, newest first.
 2. Get the athlete's runs for those dates into the schedule. You carry them yourself, where you
    can run a command (your own sandbox in a chat, or the athlete's computer): call start_import,
-   which answers ticket, send_to and garmin_key. From Garmin, with garmin_key linked: run this
-   skill's scripts/garmin_carry.py with python3, with --send-to, --ticket and those dates as
-   --from and --to. With garmin_key none or refused, or when the script says no_key or
-   key_refused, call link_garmin_key: it shows the athlete a card to paste their Garmin key
-   into, once; never ask for the key, and go on without Garmin meanwhile. When it says
+   which answers ticket, send_to, script_at and garmin_key. From Garmin, with garmin_key linked:
+   run this skill's scripts/garmin_carry.py with python3 (without this skill's folder: the same
+   script from script_at), with --send-to, --ticket and those dates as --from and --to. With
+   garmin_key none or refused, or when the script says no_key or key_refused, call
+   link_garmin_key: it shows the athlete where to link their Garmin key, once; never ask for the
+   key, and go on without Garmin meanwhile. When it says
    garmin_blocked or schedule_blocked, the athlete allows the host it names once in their
    assistant's settings. From Strava's connector: post the file as start_import's description
    says. Either way the answer says whether each run was accepted (sent or stored, or not_sent
@@ -26,8 +27,7 @@ what the athlete tells you.
    and holds its line, as the schedule now holds it: its sport, date,
    distance and duration; it also carries owed. Work from that line; do not list the run again.
    A run held before (already_held above 0) is in list_recorded. Where you can run no command,
-   or this skill's folder holds no script, read the runs from Strava's connector in the chat, or
-   ask the athlete.
+   read the runs from Strava's connector in the chat, or ask the athlete.
 3. Match each run to a workout by date and sport. When the laps do not have the shape of that
    day's workout, look at the other workouts of the days around it before you match: days get
    swapped without a word. Found there: ask the athlete, on their yes save both with save_workouts,

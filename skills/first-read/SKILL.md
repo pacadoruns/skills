@@ -45,19 +45,23 @@ Call get_estimates. Then put what is open to the athlete in one message, and wai
 ## 2. Bring the trainings in
 
 You carry the files yourself, from the source to the schedule, without opening them; the schedule
-reads no source. That needs a place where you can run a command: your own sandbox in a chat (code
-execution), or the athlete's computer. Where you can run none, nothing is brought in: tell the
-athlete in two lines that bringing trainings in needs Claude on the web or the desktop with code
-execution on, or Claude Code on a computer, and go on only with what the schedule already holds.
-Never read a source's recorded data into the chat in its place.
+reads no source. That needs a place where you can run a command that reaches the internet: your
+own sandbox in a chat (in Claude: code execution; in ChatGPT: Work), or the athlete's computer.
+Where you can run none, nothing is brought in: tell the athlete in two lines that bringing
+trainings in needs Claude on the web or the desktop with code execution on, a ChatGPT chat in
+Work, or Claude Code on a computer, and go on only with what the schedule already holds. Never
+read a source's recorded data into the chat in its place.
 
-Call start_import once: it answers ticket, send_to, latest and garmin_key. Then look through your
-own tool list and this skill's folder for a source of recorded trainings.
+Call start_import once: it answers ticket, send_to, script_at, latest and garmin_key. Then look
+through your own tool list and this skill's folder for a source of recorded trainings.
 
-- Garmin: this skill's scripts/garmin_carry.py. When garmin_key is none or refused, first call
-  link_garmin_key: it shows the athlete a card to paste their Garmin key into, once. Tell them
-  in two lines that the key goes into the card, not into the chat (where no card shows: on the
-  website at link_at), and go on when they say it is done. Then run the script with python3:
+- Garmin: this skill's scripts/garmin_carry.py. Where this skill came without its folder (pasted
+  as text, or one file in a Project), fetch the same script from script_at into the place you
+  run in and run that, unchanged. When garmin_key is none or refused, first call
+  link_garmin_key: it shows the athlete where to link their Garmin key, once: a card that takes
+  it, or in ChatGPT a card that opens the website's key page. Tell them in two lines that the key
+  goes into the card or that page, never into the chat (where no card shows: the page at
+  link_at), and go on when they say it is done. Then run the script with python3:
   --send-to and --ticket from start_import, --brief, and --from and --to for the last 365 days,
   a few months a run, oldest first, and the same run again while its output says left is above 0.
   One run at a time: wait for a run's output before you start the next, never two together. The
@@ -67,8 +71,9 @@ own tool list and this skill's folder for a source of recorded trainings.
   in step 3.
   - state no_key or key_refused: link_garmin_key, as above.
   - state garmin_blocked or schedule_blocked: the place you run in may not reach the host the
-    output names. Tell the athlete to allow that host once (in Claude: Settings, Capabilities,
-    the websites code execution may reach), and go on when they say it is done.
+    output names. Tell the athlete to allow it once (in Claude: Settings, Capabilities, the
+    websites code execution may reach; in ChatGPT: Settings, Data controls, Work network access,
+    Allow public internet access), and go on when they say it is done.
   - state busy: a run is still going; wait for it.
   - state or stopped_by garmin_slow_down: Garmin asked to wait. Go on with what is in, run the
     rest once more later in this chat, and say in the read what is still missing.

@@ -15,9 +15,10 @@ days ahead. The athlete has the totals on their wrist already; tell them what th
    Keep at hand: the races with their goals and days to go, the targets and notes of the
    workouts, the predictions and thresholds, the profile with its rules.
 2. Find the training with list_recorded for its date. Not held yet: bring it in. Call
-   start_import. Garmin: run this skill's scripts/garmin_carry.py with python3, with --send-to,
-   --ticket and the date as --from and --to; with garmin_key none or refused, link_garmin_key
-   shows the athlete a card for the key, once, and you never ask for the key in the chat.
+   start_import. Garmin: run this skill's scripts/garmin_carry.py with python3 (without this
+   skill's folder: the same script from script_at), with --send-to, --ticket and the date as
+   --from and --to; with garmin_key none or refused, link_garmin_key shows the athlete where to
+   link the key, once, and you never ask for the key in the chat.
    Strava: post the file as start_import's description says.
 3. Call get_recorded for it and read every lap. Where the laps leave a question, such as a fade
    inside a long part or how far the heart rate fell in a rest, ask for a series over that
