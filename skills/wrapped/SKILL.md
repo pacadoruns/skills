@@ -124,10 +124,19 @@ the schedule's figure is on it:
   the ground line of the card; in the corner of every card he is small, in the logo pose, beside
   the name. Draw him only from those outlines. He says nothing: no line is his, and he never
   stands beside a figure as a cheer. He is the same on a thin year as on a full one.
-- On the cover he leaves a row of small dots on the ground line behind him, in his shape colour,
-  as if from the landings of a run. They are drawing: no number is read from them.
-- Motion is a bonus. When the page moves, he runs in once on the cover, leaving the dots, and
-  stands still; on the other cards he stands. With reduced motion nothing moves.
+- The cover is the first screen of the schedule's home page: the sun, the rolling hills and the
+  dark ground of "The cover's land" in figure.md, and he runs on that ground. He leaves a row of
+  small dots behind him, in his shape colour, as if from the landings of a run. They are drawing:
+  no number is read from them.
+- Motion is a bonus, and it is the home page's. He runs in on the cover and runs on in his place;
+  each time a card opens he hops to it from the card before, leaves a dot where he lands that
+  fades, and takes the new card's colours on the way. There he moves in his pose: on the cards of
+  figure.md in that pose, on the others in the logo in the corner. The file figure-motion.js
+  beside this skill does all of it: put it whole into one script at the end of the page, call
+  figureMotion() once, and show(card) with the cover first and then with each card as it opens,
+  once it is on the screen.
+  Write no motion of your own for him, and change nothing in that file. With reduced motion
+  nothing moves.
 - Bars are ink, and the one bar a card is about is #3B7A22. A second series, such as the year
   before, is #A9D583. No other hue, no gradient, no shadow, and no picture that is not the figure
   or drawn from the figures.
@@ -145,7 +154,7 @@ connector these tools belong to, as your list of connectors shows it; write it e
   app's own words for its counts. What came from where goes in your reply.
 
 When the athlete wants to send the story to someone, make each card an image as well where you
-can, in the shape of a phone screen and without the buttons: a chat app shows those at once, and
+can, in the shape of a phone screen, without the buttons and with the motion stopped (stop()): a chat app shows those at once, and
 a link to a private page opens for nobody else.
 
 When you cannot, write the cards as short blocks of text, in the same order, with a line between
