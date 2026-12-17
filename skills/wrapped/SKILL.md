@@ -1,6 +1,6 @@
 ---
 name: wrapped
-description: "Use when the athlete asks for their year in training: a wrapped, a year in review, a recap or their running year. Reads the year's recorded trainings, races and best efforts from the schedule connector, counts them, and tells the year as a story of cards, one figure a card, as a page in the schedule's own look where the assistant can make one."
+description: "Use when the athlete asks for their year in training: a wrapped, a year in review, a recap or their running year. Reads the year's recorded trainings, races and best efforts from the schedule connector, finds the trainings that stand out as a race does, counts them, and tells the year as a story of cards, one figure a card, as a page in the schedule's own look where the assistant can make one."
 ---
 
 # Wrapped
@@ -29,8 +29,24 @@ It is a look back and nothing else. It plans nothing, and it writes nothing to t
    before, call it once more with until set to the day before the stretch starts.
 5. Call get_schedule with detail: "outline". It gives all races. Keep the ones dated inside the
    stretch: name, date and distance. What was run there is the recorded training of that date.
-6. For the three or four trainings a card is about (the longest, the one on a race day, the one
-   that holds a best effort), call get_recorded, so the card can say more than a total.
+6. Find the highlights: the trainings that stand out from the rest of the stretch as a race
+   does, whether or not the schedule holds a race that day. Look in the list, in every sport, for
+   these signs:
+   - length: far past the athlete's usual long training, or past every distance its sport is
+     raced over;
+   - distance: a distance its sport is raced over, or a little more, as a watch reads long, in
+     one go and not in repeats (the watch's own laps, not a workout's);
+   - speed: the fastest of all the trainings of its sport in the stretch within a fifth of its
+     length either way;
+   - the day: a short training recorded just before it that morning, as a warm-up is;
+   - a best effort of the stretch from get_trends that falls inside it;
+   - the athlete's own words that name it: the profile in the briefing, a title from another
+     connector, the title of a workout of that date (get_schedule with from and to that day).
+   A training is a highlight when the athlete's words name it, or when two signs point to it and
+   one of them is its length, distance or speed. Keep the five that stand out most, at most, and
+   none that is held as a race already.
+7. For the trainings a card is about (the longest, each race and highlight, the one that holds a
+   best effort), call get_recorded, so the card can say more than a total.
 
 When another connector of the athlete's own is at hand that holds the same trainings, such as
 Strava's, you may read from it what the schedule does not hold: where a training was, the
@@ -54,6 +70,10 @@ and over all sports:
 From the trends: per window the best of the stretch, with its date, and beside it the best of
 the same window in the stretch before, when trainings are held that far back.
 
+For each highlight: distance, duration and pace or speed, and what it is set against: for
+speed, how many trainings of its sport lie within a fifth of its length and the next fastest of
+them; for length, the next longest.
+
 Set against the year before only when the held trainings cover the same dates of that year, and
 then the same dates only: 1 January to 14 December against 1 January to 14 December.
 
@@ -67,10 +87,11 @@ moved forward. In this order, as far as the figures are there:
 2. Distance, with a picture of how far that is: a straight line on the map from where they live
    to a city about that far, with the true distance of that line beside it.
 3. Time, said in days as well.
-4. The weeks as bars, with the biggest week named and the race weeks marked.
+4. The weeks as bars, with the biggest week named and the weeks of races and highlights marked.
 5. The rhythm: the weekday they train most and the one they train least, and the hours.
 6. The longest day, with what get_recorded shows of it.
-7. Each race in the stretch: its name and date, and what was recorded that day.
+7. Each race and each highlight, in date order: a race by its name and date and what was
+   recorded that day, a highlight by its date and figures and what they are set against.
 8. Best efforts, window by window, against the stretch before.
 9. This year against the same dates of the year before, when rule 2 allows it.
 10. Places, shoes and the athlete's own titles, when another connector gave them.
@@ -84,6 +105,9 @@ moved forward. In this order, as far as the figures are there:
   no medal words. A year with less in it than the one before is said as plainly as one with more.
 - A best effort is the best that was recorded in a stretch of minutes, inside any training. It
   is not a race result and not a personal record: call it "your fastest 20 minutes of the year".
+- A highlight is named by its figures: its distance and, where it matches one, the distance its
+  sport is raced over. It is called a race, with the name they gave it, only where the schedule
+  or the athlete's own words call it one; from the figures alone, "a race" is a guess.
 - A comparison picture is a picture. Give the real distance of the thing compared with, and say
   how far off it is.
 - Leave out what a card would have to guess at: why a month was thin, what a title about
@@ -98,6 +122,11 @@ card a screen, moved through with a swipe, the arrow keys and two buttons, with 
 that shows which card is open. Bars are drawn from the counted figures, on one scale a chart. It
 reads on a phone. Every card is complete without motion.
 
+The page is long, longer than one answer can write: an answer that holds all of it is cut off and
+leaves no page. Make it in parts. First the frame: the style, the cover with its land, an empty
+place for the cards, and the script at the end. Then the cards, two or three at a time, each part
+added to the page with an edit, until the last card is in.
+
 The page wears the schedule's own look, so it reads as a page of the athlete's training log, and
 the schedule's figure is on it:
 
@@ -110,7 +139,7 @@ the schedule's figure is on it:
 - For rhythm, cards change ground, and each card takes all three of its colours from one line:
   - the cover: ground #6DB33F, shape #FBF0A6, text #163B22;
   - the longest day: ground #BFE3F2, shape #163B22, text #163B22;
-  - a race: ground #FFC93C, shape #163B22, text #163B22;
+  - a race or a highlight: ground #FFC93C, shape #163B22, text #163B22;
   - the best efforts: ground #FF7350, shape #FFFFFF, text #163B22;
   - the year against the year before: ground #9FD356, shape #163B22, text #163B22;
   - a card of another sport: a ride ground #35B8A8, shape #FBF0A6, text #163B22; a swim ground #1F5F9E, shape #FBF0A6, text #FFFFFF; strength ground #163B22, shape #9FD356, text #FFFFFF;
@@ -161,7 +190,9 @@ When you cannot, write the cards as short blocks of text, in the same order, wit
 them.
 
 Then say in two lines what the page rests on: how many trainings, from when to when, and which
-figures came from which source. Offer one thing only: the same for another stretch.
+figures came from which source. Name the highlights that are not races in the schedule, and the
+signs each rests on, so the athlete can say which were races. Offer one thing only: the same for
+another stretch.
 
 Every figure comes from a tool's answer or is counted here from such figures. Fill in none.
 
