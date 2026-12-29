@@ -17,7 +17,10 @@ days ahead. The athlete has the totals on their wrist already; tell them what th
    A body or life note is the athlete's own word about themselves: take it as given, make no
    diagnosis of it and add no cause they did not give.
 2. Find the training with list_recorded for its date. Not held yet: bring it in. Call
-   start_import. Garmin: run this skill's scripts/garmin_carry.py with python3 (without this
+   start_import. When garmin_sync.server_reads and failing_since is null, our server brings Garmin
+   trainings in by itself, within the hour: carry no Garmin file, and go by step 4 while it is not
+   in yet. With failing_since set, say in one line since when it cannot reach Garmin. Else, for
+   Garmin: run this skill's scripts/garmin_carry.py with python3 (without this
    skill's folder: the same script from script_at), with --send-to, --ticket and the date as
    --from and --to; with garmin_key none or refused, link_garmin_key shows the athlete where to
    link the key, once, and you never ask for the key in the chat.

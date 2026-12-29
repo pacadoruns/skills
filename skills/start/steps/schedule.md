@@ -21,8 +21,8 @@ the athlete decide what goes in it; the connector stores it, shows it and sends 
 Ask what you do not know yet, once, in one message: the race and its date, the days and hours
 the athlete can train, what a usual week holds now, and what they never want in a week. Store the
 usual week with set_profile, in usual_week: it replaces the stored profile, so send every field
-the briefing gave back along with it, rules left out. Store the other answers as notes, as "The
-memory" says.
+the briefing gave back along with it; leave rules out, which keeps them. Store the other answers
+as notes, as "The memory" says.
 
 ## The memory
 

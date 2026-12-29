@@ -3,8 +3,9 @@
 
 The assistant runs this where it can run a command: its own sandbox in a chat, or the
 athlete's computer. It reads Garmin with the athlete's own Personal API key and posts each
-original file to the schedule's import with the ticket of start_import. The schedule never
-calls Garmin. No file content and no key is printed: the output is one JSON object with the
+original file to the schedule's import with the ticket of start_import. Where the athlete's key
+is linked the schedule's server may fetch from Garmin by itself; this is for when it does not.
+No file content and no key is printed: the output is one JSON object with the
 trainings as the schedule then holds them.
 
   python3 garmin_carry.py --send-to <send_to> --ticket <ticket>

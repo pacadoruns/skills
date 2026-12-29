@@ -12,23 +12,32 @@ what the athlete tells you.
 ## Steps
 
 1. Call get_schedule. Its unchecked list holds the past workouts without an outcome, newest first.
-2. Get the athlete's runs for those dates into the schedule. You carry them yourself, where you
-   can run a command (your own sandbox in a chat, or the athlete's computer): call start_import,
-   which answers ticket, send_to, script_at and garmin_key. From Garmin, with garmin_key linked:
+2. Get the athlete's runs for those dates into the schedule. Call start_import: it answers
+   garmin_sync, ticket, send_to, script_at, latest and garmin_key. When garmin_sync.server_reads
+   and failing_since is null, our server brings the Garmin trainings in by itself: carry no Garmin
+   file and ask for no computer; list_recorded holds them. With failing_since set, our server
+   cannot reach Garmin right now: say so in one line, with since when, and carry them as below. When garmin_sync.available and garmin_key is none or
+   refused, call link_garmin_key and give the athlete its taps, as step 2 of the first-read step
+   names them; from then on the server brings them in. When garmin_sync.relink, say in one line
+   that linking the key again lets the server fetch the trainings by itself, call link_garmin_key
+   and carry them as below until then. Otherwise you carry them yourself, where
+   you can run a command (your own sandbox in a chat, or the athlete's computer); try before you
+   say you cannot. From Garmin, with garmin_key linked:
    run this skill's scripts/garmin_carry.py with python3 (without this skill's folder: the same
    script from script_at), with --send-to, --ticket and those dates as --from and --to. With
    garmin_key none or refused, or when the script says no_key or key_refused, call
    link_garmin_key: it shows the athlete where to link their Garmin key, once; never ask for the
    key, and go on without Garmin meanwhile. When it says
    garmin_blocked or schedule_blocked, the athlete allows the host it names once in their
-   assistant's settings. From Strava's connector: post the file as start_import's description
-   says. Either way the answer says whether each run was accepted (sent or stored, or not_sent
-   or refused with a reason; unavailable: the schedule had a fault, send it again in a minute)
-   and holds its line, as the schedule now holds it: its sport, date,
+   assistant's settings. From Strava's connector (our servers never read Strava): post the file as
+   start_import's description says. Either way the answer says whether each run was accepted (sent
+   or stored, or not_sent or refused with a reason; unavailable: the schedule had a fault, send it
+   again in a minute) and holds its line, as the schedule now holds it: its sport, date,
    distance and duration; it also carries owed. Work from that line; do not list the run again.
    A run held before (already_held above 0) is in list_recorded. Where you can run no command
-   and the athlete is in the chat: for Garmin, give them the one line for their computer, below;
-   else read the runs from Strava's connector in the chat, or ask the athlete.
+   and the athlete is in the chat: for Garmin that the server does not read, give them the one
+   line for their computer, below; else read the runs from Strava's connector in the chat, or ask
+   the athlete.
 3. Match each run to a workout by date and sport. When the laps do not have the shape of that
    day's workout, look at the other workouts of the days around it before you match: days get
    swapped without a word. Found there: ask the athlete, on their yes save both with save_workouts,
@@ -65,7 +74,8 @@ Outcomes are for workouts dated today or earlier. status none clears an outcome.
 
 ### One line on the athlete's computer
 
-For Garmin, when you can run no command that reaches the internet. With garmin_key none or
+For Garmin, when our server does not read it (garmin_sync.server_reads false, or failing_since set)
+and you can run no command that reaches the internet. With garmin_key none or
 refused, call link_garmin_key first and wait until the key is linked. Then call start_import and
 give the athlete one line to paste, with send_to, ticket and script_at from that answer and the
 dates filled in by you: the dates of the unchecked workouts, or in the weekly check-in from the day after the latest recorded training held to today; at most 370 days in one line.
@@ -78,7 +88,7 @@ In PowerShell on Windows:
 
     curl.exe -fsSL "SCRIPT_AT" -o carry.py; python carry.py --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
 
-Give only the line for their computer, with a few words on how its Terminal or PowerShell is
+Give the line for their computer (both when you do not know which it is), with a few words on how its Terminal or PowerShell is
 opened. The line needs Python 3, and say so before they paste: a Mac offers to install its
 command line tools at the first python3, and they say yes and paste the line again; on Windows,
 when the line answers that Python was not found, they type python alone and press Enter, which

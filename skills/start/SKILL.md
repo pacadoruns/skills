@@ -1,31 +1,31 @@
 ---
 name: start
-description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), or to run their weekly check-in: check the setup and show what is left on the website, ask everything once, then do the first read, the first schedule and a weekly check-in that changes the coming week by the athlete's rules, in one go."
+description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), or to run their weekly check-in: check the setup and show what is left on the website, send one message, then link Garmin, write the first schedule, do the first read and set up a weekly check-in that changes the coming week by the athlete's rules, in one go."
 ---
 
 # Get started
 
-From nothing to a running routine, in one chat: the setup, a first read of where the athlete
-stands, a first schedule, and a weekly check-in that changes the coming week by the athlete's own
-rules. This skill sets the order and nothing else. Each step has a text of its own: with this
-skill's folder, the file in its steps folder; without it, get_guide gives the same text by the
-step's name. When you reach a step, read its text in full and follow it exactly; where a step's
-text says "this skill", it means this one.
+From nothing to a running routine, in one chat: the setup, the Garmin key, a first schedule, a
+first read of where the athlete stands, and a weekly check-in that changes the coming week by the
+athlete's own rules. This skill sets the order and nothing else. Each step has a text of its own:
+with this skill's folder, the file in its steps folder; without it, get_guide gives the same text
+by the step's name. When you reach a step, read its text in full and follow it exactly; where a
+step's text says "this skill", it means this one.
 
-The athlete asked for all of it at once. Ask what you need in one message (step 1), then do the
-work to the end without waiting for a go between steps. Say in one line where you are when a step
-starts. What stops one step (no recorded trainings, no way to bring them in, a setting only the
-athlete can change) does not stop the next: say in one line what was left out and how it is done
-later, and go on.
+The athlete asked for all of it at once. Ask one message's worth (step 1), then do the work to the
+end without waiting for a go between steps: write on a sensible default and say that it can be
+changed. Say in one line where you are when a step starts. What stops one step (no recorded
+trainings, a setting only the athlete can change) does not stop the next: say in one line what was
+left out and how it is done later, and go on.
 
 Asked only to run the weekly check-in ("Run my weekly check-in.", or the prompt of a run at a
 set time): follow the weekly step (steps/weekly.md, or get_guide with step "weekly") and nothing
-else of this skill.
+else of this skill. Asked to finish the first read: the first-read step alone.
 
 ## Before step 0: the connector and the setup
 
 Ask for nothing that belongs on the website: no key, no password, no payment. Name no price, and
-give no address but the connector's and the one get_setup gives. Name a step as its card does:
+give no address but the connector's and those the tools give. Name a step as its card does:
 sign_up by sign_up_label when there is one.
 
 1. No schedule tools among yours (no get_setup and no get_briefing): the schedule connector,
@@ -41,10 +41,10 @@ sign_up by sign_up_label when there is one.
 2. Call get_setup.
 3. schedule is not_open: its card shows the athlete the steps and what is left. Say in two lines
    that this one part is done on the website, at continue_at when it is there, else line as it is,
-   and that they say "done" here after it. In the same message put the questions of step 1, all
-   of them (nothing is held yet, so call no tool for them), so that the athlete answers them
-   along with "done". Then wait: this is the one wait before step 1's. When the athlete is back,
-   call get_setup again and go by that answer; questions answered here are not asked again.
+   and that they say "done" here after it. In the same message put the question of step 1 (nothing
+   is held yet, so call no tool for it), so that the athlete answers it along with "done". Then
+   wait. When the athlete is back, call get_setup again and go by that answer; what was answered
+   here is not asked again.
 4. schedule is ended: say line, and stop.
 5. schedule is open: go on at step 0. When next is not null, name that step once, in one line, as
    something the athlete does on the website, at continue_at when it is there; it is not one of
@@ -56,8 +56,8 @@ Call get_briefing. It says what is there already:
 
 - recorded.held is 0, or estimates.history_complete is false: the first read is not done.
 - No week from this one on holds a scheduled workout: the first schedule is not written.
-- The weekly check-in cannot be seen from here: ask about it in step 1 unless the athlete says
-  it runs.
+- The weekly check-in cannot be seen from here: set it up in step 5 unless the athlete says it
+  runs.
 - notes.count.active is above 0: the memory holds notes about the athlete already. Read them
   with the rules, and ask nothing they answer.
   A body or life note is the athlete's own word about themselves: take it as given, make no
@@ -66,57 +66,77 @@ Call get_briefing. It says what is there already:
 Tell the athlete in two lines what is done and what is left; say nothing of the website's setup
 here. Do not do a finished step again unless the athlete asks.
 
-## 1. Ask once
+## 1. One message
 
-Call get_estimates. Then put everything that is still open to the athlete in one message, as a
-short numbered list, and wait for the answer. Leave out what the schedule already holds and the
-parts that are done.
+get_setup's garmin_sync says how Garmin trainings come in. When garmin_sync.available and no key
+is linked (server_reads false), and the athlete does not train without Garmin, call
+link_garmin_key first. When garmin_sync.relink, say in one line that linking the key again lets
+the server fetch their trainings by itself, and call link_garmin_key; do not wait for it. Then
+send one message. Wait for the answer only where the message asks something: the question below,
+or a first key to link. Where the schedule is written already and neither applies, send it and go
+on at once.
 
-- For the first read: what step 1 of the first-read step asks (body weight, the races
-  and all-out efforts of the last year),
-  and where their trainings are recorded: Garmin, Strava, another watch, or nowhere. When you
-  can run no command that reaches the internet: whether a computer is at hand now, and which
-  (Mac, Windows or Linux).
-- For the schedule: what "Before a first schedule" of the schedule step asks (the race and its
-  date, the days and hours they can train, what a usual week holds now, what they never want in a
-  week).
-- For the weekly check-in: the day and time of the week it runs, and their rules for it, in their
-  own words: what may be changed in the coming week without asking, and what they want to be
-  asked about first.
+- The one question, where the schedule is not written yet: what they train for and by when, and
+  which days they can train. What they leave open, you choose and say.
+- The Garmin key, when link_garmin_key was called: its taps, as "Link the Garmin key" in the
+  first-read step names them. It needs no computer; a phone does.
+- If they like, along with the answer: races and all-out efforts of the last year, body weight,
+  what they never want in a week. None of it is needed to go on.
+- The weekly check-in as it will be set up, stated, not asked: Sunday at 19:00 their time, and
+  the rule "a workout may move to another day of the same week; anything else is asked first".
+  Say that they can change the day, the time and the rule now or whenever later.
 
-Store the answers as the steps say: the usual week with set_profile, each rule, also those for the
-weekly check-in, as a note with save_notes (the schedule step, "The memory"). An athlete who
-answers a part: go on with that part and ask no second round.
+Do not ask where their trainings are recorded unless no Garmin key is linked and they name no
+source, and never ask what computer they have. Store what they said as the steps say: the usual
+week with set_profile, each rule, also those for the weekly check-in, as a note with save_notes
+(the schedule step, "The memory"). An athlete who answers a part: go on with that part and ask
+no second round.
 
-## 2. The first read
+## 2. The trainings
 
-Follow the first-read step (steps/first-read.md, or get_guide with step "first-read") from its
-step 2 on: its questions are asked. It says to set nothing up and to read no schedule: that holds
-until its read is given, and steps 0 and 1 here are the exception. Give the read in full.
-
-No recorded trainings anywhere, or the athlete does not want them read: skip this step and say
-that the schedule then rests on what they told you. Nothing could be brought in now: say in two
-lines how it is done later ("Start my first read."), and go on. The trainings come by the one
-line the athlete pastes on their computer: give the line, do steps 3 and 4 while it runs, and
-give the read when they say it has ended; then say what in the schedule the read changes, and
-change it.
+Follow "Bring the trainings in", step 2 of the first-read step (steps/first-read.md, or
+get_guide with step "first-read"). With the server reading (garmin_sync.server_reads, failing_since null), this is
+only the linked key: go on at once, they come in while you write. No recorded trainings anywhere,
+or the athlete does not want them read: skip this and step 4, and say that the schedule then rests
+on what they told you.
 
 ## 3. The first schedule
 
-Follow the schedule step (steps/schedule.md, or get_guide with step "schedule"). The answers of
-step 1 are the talk it asks for: write the schedule now, with the race, the phases and a reason
-for every call, resting on the figures the first read saved where there are any. Then show it:
-get_schedule with show: "overview". Tell the athlete in three lines what it rests on, that they
-change it by saying what is wrong with it, and that every change can be undone for 30 days. Do
-not wait for a yes: go on.
+Follow the schedule step (steps/schedule.md, or get_guide with step "schedule") at once, from what
+the athlete said and whatever is held already; do not wait for the year to come in. Step 1 was
+the talk that step asks for, so ask nothing more. What the athlete did not say, choose a sensible default and name it. Write it with the race, the phases
+and a reason for every call. Then show it: get_schedule with show: "overview". Tell the athlete in
+three lines what it rests on, that they change it by saying what is wrong with it, and that every
+change can be undone for 30 days. Do not wait for a yes: go on.
 
-## 4. The weekly check-in
+## 4. The first read
 
-When the athlete says a weekly check-in runs already, or you can see one among your runs at set
-times, make no second one. When you can run a prompt at set times (a scheduled task, an
-automation), make one run, every
-week, at the day and time the athlete named in step 1 (none named: Sunday at 19:00 their time,
-and say so), with exactly this as its prompt:
+Follow the first-read step from its step 2 on: its questions are asked. It says to set nothing up
+and to read no schedule: that holds until its read is given. Give the read in full. Then say what
+in the schedule the read changes, and change it; a call that answers confirm_needed is a question.
+
+Where the server is still bringing in the year (first_fill not null, failing_since null), say so plainly: the read
+rests on what is in, from which day, and the rest comes over some days. Do not wait for it. When
+you can run a prompt at set times, make one run, once, seven days from now, with exactly this as
+its prompt:
+
+"Finish my first read: call the get_guide tool of Pacado with step "first-read" and
+follow it. Nobody is here to answer, so ask nothing. This is look 1 of at most 4: when first_fill
+is still not null and its listed is false at the end, make one more run like this, once, seven days from now, with the
+number one higher; after look 4 make no more."
+
+When you cannot, give the sentence "Finish my first read." to say in a week.
+
+Where the trainings come by the one line on the athlete's computer, give the line, do step 5 while
+it runs, and give the read when they say it has ended.
+
+## 5. The weekly check-in
+
+Store the check-in's rules now as rule notes (save_notes), those not stored in step 1: the
+athlete's words, or the rule of step 1 when they said nothing against it. No yes is needed. When the athlete says a weekly
+check-in runs already, or you can see one among your runs at set times, make no second one. When
+you can run a prompt at set times (a scheduled task, an automation), make one run, every week, at
+their day and time (Sunday at 19:00 when they named none), with exactly this as its prompt:
 
 "Run my weekly check-in: call the get_guide tool of Pacado with step "weekly" and
 follow it for my schedule. Nobody is here to answer, so ask nothing."
@@ -125,9 +145,10 @@ Then say in three lines what you scheduled, when it runs, where its lines will s
 athlete stops it. When you cannot run anything at set times, say so in one line and give the
 sentence to say once a week instead: "Run my weekly check-in."
 
-Offer two more in one line, and set up only what the athlete says yes to, each a run of its own
-with the same prompt and its own step: a check-in each evening after their trainings (step
-"check-in") and a review every four weeks (step "review").
+Offer a review every four weeks in one line (the same prompt with step "review"). Only where
+garmin_sync.server_reads is false, offer a check-in each evening too, which carries the day's
+trainings in (step "check-in"); where the server reads, they arrive by themselves. Set up only
+what the athlete says yes to.
 
 In a scheduled run nobody answers. Ask nothing; record only what the recorded trainings show;
 change only what the athlete's rules allow; leave what is not clear as it is and name it, so the
@@ -138,7 +159,7 @@ that tells the athlete itself when a run is done, the lines reach them there: en
 them, and take what the athlete answers there as a chat. When you have no way to reach the
 athlete, say that the lines of each run wait in its chat.
 
-## 5. The end
+## 6. The end
 
 Tell the athlete in a few lines what is set up, what runs when, and the sentences that start
 each part by hand: "Run my weekly check-in.", "How was my run?", "How did the last weeks go?",

@@ -1,8 +1,8 @@
 # Weekly check-in
 
 Once a week: what was done set beside what was scheduled, and the coming week changed by the
-athlete's own rules. The rules are the athlete's, in their words; this text gives none, and
-neither do you.
+athlete's own rules. The rules are the athlete's: their words, or the one the start step stated and
+they let stand. This text gives none, and neither do you.
 
 ## Steps
 
@@ -13,13 +13,18 @@ neither do you.
    list holds the past workouts without an outcome, and it holds the coming 7 days. When
    estimates.history_complete is false, the first read is still owed: say so in one line of the
    report, with the sentence that starts it, "Start my first read.", and go on.
-2. Bring in what was recorded since the last time: the trainings from the day after
-   recorded.latest, which the briefing gives, to today, as step 2 of the check-in step says (this
-   skill's steps/check-in.md, or get_guide with step "check-in"). Where you can run no command:
-   with the athlete in the chat, the one line of that step; with nobody there and no source of
-   recorded trainings connected, bring nothing in. Then record the outcomes
-   as its steps 3 and 4 say, for every unchecked workout, from all that the schedule holds, also
-   a training held before today.
+2. The trainings since the last time. Call start_import. When garmin_sync.server_reads and
+   failing_since is null, our server has brought the Garmin trainings in already: carry none, and
+   ask for no computer. With failing_since set, say in one line since when it cannot reach Garmin,
+   and bring them in as where the server does not read. When
+   garmin_sync.first_fill is not null and its listed is false, older trainings are still being
+   found: say so in one line of the report. Where the server does not read, bring in those from the
+   day after recorded.latest, which the briefing gives, to today, as step 2 of the check-in step
+   says (this skill's steps/check-in.md, or get_guide with step "check-in"); where you can run
+   no command: with the athlete in the chat, the one line of that step; with nobody there and no
+   source of recorded trainings connected, bring nothing in. Then record the outcomes as its steps
+   3 and 4 say, for every unchecked workout, from all that the schedule holds, also a training held
+   before today.
 3. Set the last 7 days side by side, scheduled next to recorded, and the coming 7 days as
    scheduled: plain figures, no verdict.
 4. Go through the rules one by one. For each rule the week touches, name the change it calls for
@@ -33,9 +38,10 @@ neither do you.
    "review").
 6. Report in a few lines: what you recorded, what you changed and by which rule, what you left
    unchecked, and the questions that are open. When you changed a workout, say once that it is
-   undone with "Undo the last change." for 30 days. When nothing new could be brought in, say so
-   in one line, and that the athlete answers here with "Run my weekly check-in." to get the one
-   line that brings them in, or with what they did.
+   undone with "Undo the last change." for 30 days. When you had to bring the trainings in and
+   nothing new could be brought in, say so in one line, and that the athlete answers here with
+   "Run my weekly check-in." to get the one line that brings them in, or with what they did. When
+   the server reads Garmin and nothing new is held, say when it last looked (last_checked_at).
 
 ## With nobody in the chat
 

@@ -3,8 +3,9 @@
 Where the athlete stands, worked out by you from up to a year of their own recorded trainings.
 One chat, start to finish.
 
-You carry the original files from Garmin or from Strava's connector to the schedule, without
-opening them. The schedule unwraps and normalizes them and hands the year back week by week, small
+The recorded trainings reach the schedule in one of two ways: our server fetches them from Garmin
+with the athlete's own key, or you carry the original files from Garmin or from Strava's connector
+to the schedule without opening them. The schedule unwraps and normalizes them and hands the year back week by week, small
 enough to read at once. The schedule counts; the thinking is yours: thresholds and zones, the load of every
 training, VO2max and the predictions. Your figures are saved in the schedule; your read is given in
 the chat, with the schedule's charts.
@@ -21,7 +22,16 @@ What the athlete has when this chat ends:
   "this rests on" is the note saved with it.
 
 Do only what is written here. Set nothing up and read no schedule. Ask the athlete only what
-step 1 asks, once, and after that nothing until the read is given.
+step 1 asks, once, and after that nothing until the read is given (linking the Garmin key in step
+2 is something they do, not a question).
+
+Run to finish an earlier first read ("Finish my first read."): skip step 1. With start_import's
+garmin_sync.failing_since set, do steps 2 to 6: nothing waits. Else, when
+garmin_sync.first_fill is not null and its listed is false, older trainings are still being found:
+say so in one line and stop. Else do steps 3 to 6 over all that is held, with history_from the
+earliest day held, and where garmin_sync.owed or given_up is above 0, say in one line how many
+trainings are still owed and how many could not be fetched, and that those can be carried or
+uploaded. With nobody in the chat, ask nothing.
 
 ## 1. Ask once
 
@@ -33,9 +43,48 @@ Call get_estimates. Then put what is open to the athlete in one message, and wai
 
 ## 2. Bring the trainings in
 
-You carry the files yourself, from the source to the schedule, without opening them; the schedule
-reads no source. That needs a place where a command can reach the internet. There are three, in
-this order; try one before you say it cannot be done:
+Call start_import once: it answers garmin_sync, ticket, send_to, script_at, latest and garmin_key.
+Do not ask the athlete where you run or whether a computer is at hand: go by what the tools answer,
+and try. No file and no recorded data of a source is read into the chat.
+
+### Link the Garmin key
+
+When the athlete records with Garmin and garmin_key is none or refused: call link_garmin_key. It
+shows a card and answers link_at and key_at. Give the athlete the taps, on a phone as well:
+
+1. Tap "Get your key at Garmin" on the card (or open key_at) and sign in to Garmin.
+2. Make a Personal API key there and copy it.
+3. Come back to this chat, paste it into the card and tap "Link key". No card, or no field on it:
+   open link_at, sign in to the schedule's website, paste the key there and tap "Link key".
+4. Say "done".
+
+The key goes into the card or that page, never into the chat. Then call start_import again.
+
+When garmin_sync.relink, their key is linked but our server does not use it yet: say in one line
+that linking the key again lets the server fetch their trainings by itself, and call
+link_garmin_key. Do not wait for it: until then carry, as under "You carry them".
+
+### Our server reads Garmin
+
+When garmin_sync.failing_since is not null, our server cannot reach Garmin for this athlete right
+now: say so in one line, with since when, and carry the Garmin files as under "You carry them".
+Go on with what is held and what you carry; wait for nothing. Else, when garmin_sync.server_reads, our server fetches their Garmin trainings itself, newest first, also
+while the chat is closed: carry no Garmin file, and no computer is needed. The newest weeks are in
+within minutes; the year behind them comes over some days. While first_fill is not null and held is
+0, look again with start_import a few times, a minute or so apart, where you can wait. Then read
+what is held, and say in the read from which day it holds trainings (first_fill.from) and that
+older ones are still coming. Nothing held after that: say so in one line, that they come in by
+themselves, and that "Finish my first read." gives the read later; stop the read there.
+With garmin_sync.owed above 0 some trainings are still coming. With given_up above 0 that many
+could not be fetched: you can carry those, or the athlete uploads them.
+
+With Strava connected too, its trainings are carried as below.
+
+### You carry them
+
+When the server does not read Garmin for this athlete or cannot reach it, and for Strava always: you carry the files
+yourself, from the source to the schedule, without opening them. That needs a place where a command
+can reach the internet. There are three, in this order; try one before you say it cannot be done:
 
 1. Your own sandbox in this chat: code execution, a code interpreter, a Work chat.
 2. The athlete's computer, where you run commands on it yourself.
@@ -43,22 +92,16 @@ this order; try one before you say it cannot be done:
    not reach the internet and the athlete cannot allow it. See "One line on the athlete's
    computer" below.
 
-With none of the three (the athlete has only a phone at hand, or their trainings are in Strava
-alone and you can run no command), nothing is brought in now: tell
-the athlete in two lines that it is done later, from a chat on a computer, with "Start my first
-read.", and go on only with what the schedule already holds. Never read a source's recorded data
-into the chat in its place.
+With none of the three (no command anywhere and no computer within reach, or Strava alone and no
+command), nothing is carried now: tell the athlete in two lines that it is done later, with "Start
+my first read.", and go on only with what the schedule already holds.
 
-Call start_import once: it answers ticket, send_to, script_at, latest and garmin_key. Then look
-through your own tool list and this skill's folder for a source of recorded trainings.
+To carry, look through your own tool list and this skill's folder for a source of recorded trainings.
 
 - Garmin: this skill's scripts/garmin_carry.py. Where this skill came without its folder (pasted
   as text, or one file in a Project), fetch the same script from script_at into the place you
-  run in and run that, unchanged. When garmin_key is none or refused, first call
-  link_garmin_key: it shows the athlete where to link their Garmin key, once: a card that takes
-  it, or in ChatGPT a card that opens the website's key page. Tell them in two lines that the key
-  goes into the card or that page, never into the chat (where no card shows: the page at
-  link_at), and go on when they say it is done. Then run the script with python3:
+  run in and run that, unchanged. When garmin_key is none or refused, link the key first, as
+  above. Then run the script with python3:
   --send-to and --ticket from start_import, --brief, and --from and --to for the last 365 days,
   a few months a run, oldest first, and the same run again while its output says left is above 0.
   One run at a time: wait for a run's output before you start the next, never two together. The
@@ -105,7 +148,8 @@ through your own tool list and this skill's folder for a source of recorded trai
 
 ### One line on the athlete's computer
 
-For Garmin, when you can run no command that reaches the internet. With garmin_key none or
+For Garmin, when our server does not read it (garmin_sync.server_reads false, or failing_since set)
+and you can run no command that reaches the internet. With garmin_key none or
 refused, call link_garmin_key first and wait until the key is linked. Then call start_import and
 give the athlete one line to paste, with send_to, ticket and script_at from that answer and the
 dates filled in by you: the last 365 days.
@@ -118,7 +162,7 @@ In PowerShell on Windows:
 
     curl.exe -fsSL "SCRIPT_AT" -o carry.py; python carry.py --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
 
-Give only the line for their computer, with a few words on how its Terminal or PowerShell is
+Give the line for their computer (both when you do not know which it is), with a few words on how its Terminal or PowerShell is
 opened. The line needs Python 3, and say so before they paste: a Mac offers to install its
 command line tools at the first python3, and they say yes and paste the line again; on Windows,
 when the line answers that Python was not found, they type python alone and press Enter, which
@@ -205,10 +249,12 @@ In this order, with save_estimates; its description and input schema give the fi
    held from before the year: list with owed: true from an earlier date and save those too.
 3. VO2max, every dated value, oldest first, up to 60 a call, each with based_on.
 4. Predictions, each with based_on and a note that says what it rests on.
-5. The athlete profile, with set_profile: the highest heart rate you saw, the sports, the usual
-   week as the recordings show it, the sources, the weight the athlete gave or the one the
-   profile already holds (the call replaces the whole profile), and in note the races and
-   all-out efforts the athlete named in step 1, each with its date.
+5. The athlete profile, with set_profile. Read it first (get_estimates, profile) and send back
+   what is stored, since the call replaces the whole profile; leave rules out, which keeps them
+   (never send a shorter list). Then add: the
+   highest heart rate you saw, the sports, the sources, the weight the athlete gave, and in note
+   the races and all-out efforts the athlete named in step 1, each with its date. Set usual_week
+   from the recordings only where none is stored: do not overwrite one the athlete stated.
 
 When a call is refused, mend what it names and send it again; do not skip a training.
 

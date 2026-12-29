@@ -99,14 +99,14 @@ npx skills add pacadoruns/skills
 
 ### How do I get Claude to read my Garmin runs?
 
-Link your own Garmin key once at Pacado. With this skill, your assistant brings your recorded
-trainings from Garmin, hands each file to Pacado unopened, and reads them back lap by lap. Pacado
-never reads from Garmin. It does this itself where it has code execution that may reach the
-internet: Claude on the web or the desktop app on a paid plan, with code execution on and two
-websites allowed, Claude Code on a computer, or ChatGPT in a Work chat with network access.
-Anywhere else, such as ChatGPT otherwise, Grok, Mistral, Claude's Free plan or another assistant,
-it gives you one line to paste into Terminal or PowerShell on your own computer, which needs
-Python 3 and does the same. With only a phone, do it later from a computer. The steps are on
+Link your own Garmin key once at Pacado. Pacado then fetches your recorded trainings from Garmin by
+itself: a new one usually within minutes of saving it, the past year in the days after linking. It
+also works with only a phone. Your assistant reads them back lap by lap. Pacado keeps the key
+encrypted and uses it only for that, and you can unlink it at any time.
+
+Your assistant can also carry the files itself, where it has code execution that may reach the
+internet, or with one line you paste into Terminal or PowerShell on your own computer, which needs
+Python 3. The steps are on
 [Bring your Garmin runs to your assistant](https://pacado.run/en/help/garmin/runs-to-your-assistant).
 
 ### Can an assistant work out my heart rate zones and VO2max from my own trainings?
@@ -118,7 +118,8 @@ Pacado stores the figures as given, with a note on how each was worked out.
 ### Does it work with Strava?
 
 In Claude, through Strava's own connector, whose trainings your assistant carries to Pacado
-where it can run a command. See
+where it can run a command. Pacado
+never reads from Strava. See
 [Connect Strava to Claude](https://pacado.run/en/help/garmin/strava-to-your-assistant).
 
 ### Is Pacado a coach?
