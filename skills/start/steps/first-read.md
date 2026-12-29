@@ -11,7 +11,7 @@ the chat, with the schedule's charts.
 
 What the athlete has when this chat ends:
 
-- every recorded training of the year held once, with its heart rate where they agreed to it;
+- every recorded training of the year held once, with its heart rate where the watch recorded it;
 - thresholds with their zones and a VO2max for every week of the year that holds a training, a
   load for every training and finish time ranges for today, each saved with a note naming the
   recorded trainings it rests on, all telling one story;
@@ -27,13 +27,7 @@ step 1 asks, once, and after that nothing until the read is given.
 
 Call get_estimates. Then put what is open to the athlete in one message, and wait:
 
-- Heart rate, when heart_rate_consent is false: the question that set_heart_rate_consent gives,
-  in their language. Record the answer with that tool, yes or no, before anything else:
-  start_import opens only once the athlete has answered. A file that comes in before a yes loses
-  its heart rate. On a no, go on: the trainings come in without heart rate and you work nothing
-  out from heart rate (no zones in heart rate, no heart rates in the profile).
-- Body weight in kg, when the profile get_estimates gave holds none. They may leave it out; it
-  is saved only with a yes to heart rate.
+- Body weight in kg, when the profile get_estimates gave holds none. They may leave it out.
 - The races and all-out efforts of the last year they remember: date, distance, and the time if
   they know it. They may leave it out.
 
@@ -107,9 +101,6 @@ through your own tool list and this skill's folder for a source of recorded trai
 - With both sources connected, bring both in. A training both hold is held once: the import answers
   stored: same with the held training's line, and its also names the other source. Save one load per
   line, never one for each source.
-- owed.heart_rate above 0 in an answer: that many trainings came in without their heart rate
-  before the athlete agreed to store it. A run over their dates brings them in again by itself.
-  Do that before you read, and say in the read how many still lack it.
 - Never ask for a key, a password or a token, and never open or print one.
 
 ### One line on the athlete's computer
@@ -237,7 +228,7 @@ now each week also holds its load, its seconds in low, medium and high, and fitn
 and form at its end.
 
 1. What it rests on, in two lines: how many recorded trainings, from when to when, from which
-   source, how many still lack their heart rate (owed.heart_rate), and what is missing.
+   source, and what is missing.
 2. chart: "fitness". Where the athlete stands today: fitness, fatigue and form. Then the year
    week by week, from get_trends: the weekly distance and the weekly load, said as the
    stretches of weeks that hold together (from which week to which, between how many km and
@@ -281,5 +272,4 @@ Every figure you say is one you saved or one a tool answered.
 
 - The chat runs out: say how far you got. A next chat calls get_estimates first and carries on
   after read_through.
-- A tool answers that heart rate may not be stored, or that the schedule is not available: say
-  so in one line and stop.
+- A tool answers that the schedule is not available: say so in one line and stop.

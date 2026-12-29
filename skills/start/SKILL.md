@@ -68,8 +68,8 @@ Call get_estimates. Then put everything that is still open to the athlete in one
 short numbered list, and wait for the answer. Leave out what the schedule already holds and the
 parts that are done.
 
-- For the first read: what step 1 of the first-read step asks (the heart rate question as
-  set_heart_rate_consent gives it, body weight, the races and all-out efforts of the last year),
+- For the first read: what step 1 of the first-read step asks (body weight, the races
+  and all-out efforts of the last year),
   and where their trainings are recorded: Garmin, Strava, another watch, or nowhere. When you
   can run no command that reaches the internet: whether a computer is at hand now, and which
   (Mac, Windows or Linux).
@@ -80,10 +80,8 @@ parts that are done.
   own words: what may be changed in the coming week without asking, and what they want to be
   asked about first.
 
-Record the heart rate answer with set_heart_rate_consent before anything else, and store the rest
-with set_profile as the steps say, the rules as one line each in rules. An athlete who answers a
-part: go on with that part and ask no second round, except for the heart rate question, which an
-import waits for.
+Store the answers with set_profile as the steps say, the rules as one line each in rules. An
+athlete who answers a part: go on with that part and ask no second round.
 
 ## 2. The first read
 

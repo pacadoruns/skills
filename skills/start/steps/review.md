@@ -32,8 +32,8 @@ rests on.
   a race or a training run flat out has lower bests for that reason alone. Look at what the
   block held (list_recorded for its dates) before you read anything into it.
 - A faster best at the same heart rate over that stretch, or the same best at a lower heart
-  rate, is the pair to look for; say both figures. Without heart rate consent there is no heart
-  rate: say that the speed alone cannot show it.
+  rate, is the pair to look for; say both figures. Where a stretch holds no heart rate, say that
+  the speed alone cannot show it.
 - For one training you want to look into, call get_recorded and read its laps one by one.
 
 ## 3. Say it
