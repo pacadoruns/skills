@@ -26,8 +26,9 @@ what the athlete tells you.
    or refused with a reason; unavailable: the schedule had a fault, send it again in a minute)
    and holds its line, as the schedule now holds it: its sport, date,
    distance and duration; it also carries owed. Work from that line; do not list the run again.
-   A run held before (already_held above 0) is in list_recorded. Where you can run no command,
-   read the runs from Strava's connector in the chat, or ask the athlete.
+   A run held before (already_held above 0) is in list_recorded. Where you can run no command
+   and the athlete is in the chat: for Garmin, give them the one line for their computer, below;
+   else read the runs from Strava's connector in the chat, or ask the athlete.
 3. Match each run to a workout by date and sport. When the laps do not have the shape of that
    day's workout, look at the other workouts of the days around it before you match: days get
    swapped without a word. Found there: ask the athlete, on their yes save both with save_workouts,
@@ -61,9 +62,37 @@ what the athlete tells you.
 
 Outcomes are for workouts dated today or earlier. status none clears an outcome.
 
+### One line on the athlete's computer
+
+For Garmin, when you can run no command that reaches the internet. With garmin_key none or
+refused, call link_garmin_key first and wait until the key is linked. Then call start_import and
+give the athlete one line to paste, with send_to, ticket and script_at from that answer and the
+dates filled in by you: the dates of the unchecked workouts, or in the weekly check-in from the day after the latest recorded training held to today; at most 370 days in one line.
+
+In the Terminal of a Mac or a Linux computer:
+
+    curl -fsSL "SCRIPT_AT" | python3 - --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
+
+In PowerShell on Windows:
+
+    curl.exe -fsSL "SCRIPT_AT" -o carry.py; python carry.py --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
+
+Give only the line for their computer, with a few words on how its Terminal or PowerShell is
+opened. The line needs Python 3, and say so before they paste: a Mac offers to install its
+command line tools at the first python3, and they say yes and paste the line again; on Windows,
+when the line answers that Python was not found, they type python alone and press Enter, which
+opens the Microsoft Store on it, install it and paste the line again. Say in three lines what the line does: it reads their own trainings at Garmin
+with the key they linked and posts the files to their schedule; it runs until all are in and
+shows how many; the ticket in it is theirs alone and ends after 30 minutes. They paste nothing
+back: they say when it has ended. Then call start_import again: latest and owed say what is held,
+and list_recorded lists the trainings that came in.
+Not all in (the ticket ran out, or Garmin asked to wait): give the line once more with the new
+ticket; what is held is not sent twice.
+
 ## Scheduling
 
 The athlete can run this check-in on a schedule if their assistant can run a prompt at set times.
-The connector runs nothing on its own.
+The connector runs nothing on its own. The check-in that also changes the coming week by the
+athlete's rules is the weekly one: get_guide with step "weekly".
 
 If a tool answers that the schedule is not available, say so in one line and stop.

@@ -1,0 +1,47 @@
+# Weekly check-in
+
+Once a week: what was done set beside what was scheduled, and the coming week changed by the
+athlete's own rules. The rules are the athlete's, in their words; this text gives none, and
+neither do you.
+
+## Steps
+
+1. Call get_briefing: its profile holds rules and usual_week. Call get_schedule: its unchecked
+   list holds the past workouts without an outcome, and it holds the coming 7 days. When
+   estimates.history_complete is false, the first read is still owed: say so in one line of the
+   report, with the sentence that starts it, "Start my first read.", and go on.
+2. Bring in what was recorded since the last time: the trainings from the day after
+   recorded.latest, which the briefing gives, to today, as step 2 of the check-in step says (this
+   skill's steps/check-in.md, or get_guide with step "check-in"). Where you can run no command:
+   with the athlete in the chat, the one line of that step; with nobody there and no source of
+   recorded trainings connected, bring nothing in. Then record the outcomes
+   as its steps 3 and 4 say, for every unchecked workout, from all that the schedule holds, also
+   a training held before today.
+3. Set the last 7 days side by side, scheduled next to recorded, and the coming 7 days as
+   scheduled: plain figures, no verdict.
+4. Go through the rules one by one. For each rule the week touches, name the change it calls for
+   in the coming 7 days. Read the schedule again, then save the changes the rules allow without
+   asking, with save_workouts, each call with a reason that names the rule in the athlete's
+   words. A change no rule covers is not written: it becomes a question. No rules stored: change
+   nothing.
+5. Report in a few lines: what you recorded, what you changed and by which rule, what you left
+   unchecked, and the questions that are open. When you changed a workout, say once that it is
+   undone with "Undo the last change." for 30 days. When nothing new could be brought in, say so
+   in one line, and that the athlete answers here with "Run my weekly check-in." to get the one
+   line that brings them in, or with what they did.
+
+## With nobody in the chat
+
+A run at a set time has nobody to answer. Wait for nothing: what you would ask goes in the
+report as an open question. Record only what the recorded trainings show. Never mark a workout missed, never fill in how it felt, and never send
+confirmed: true yourself: a call that answers confirm_needed becomes a question in the report.
+
+## With the athlete in the chat
+
+Put your questions and record what they answer, also when they answer the report of a run at a
+set time: then go through the rules again with what they said. When they say something that
+holds from now on,
+add it to rules with set_profile, in their words; send every field the briefing gave back along
+with it.
+
+If a tool answers that the schedule is not available, say so in one line and stop.

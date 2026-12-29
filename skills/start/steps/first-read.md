@@ -40,12 +40,20 @@ Call get_estimates. Then put what is open to the athlete in one message, and wai
 ## 2. Bring the trainings in
 
 You carry the files yourself, from the source to the schedule, without opening them; the schedule
-reads no source. That needs a place where you can run a command that reaches the internet: your
-own sandbox in a chat (in Claude: code execution; in ChatGPT: Work), or the athlete's computer.
-Where you can run none, nothing is brought in: tell the athlete in two lines that bringing
-trainings in needs Claude on the web or the desktop with code execution on, a ChatGPT chat in
-Work, or Claude Code on a computer, and go on only with what the schedule already holds. Never
-read a source's recorded data into the chat in its place.
+reads no source. That needs a place where a command can reach the internet. There are three, in
+this order; try one before you say it cannot be done:
+
+1. Your own sandbox in this chat: code execution, a code interpreter, a Work chat.
+2. The athlete's computer, where you run commands on it yourself.
+3. The athlete's computer, by one line they paste: for when you can run no command, or yours may
+   not reach the internet and the athlete cannot allow it. See "One line on the athlete's
+   computer" below.
+
+With none of the three (the athlete has only a phone at hand, or their trainings are in Strava
+alone and you can run no command), nothing is brought in now: tell
+the athlete in two lines that it is done later, from a chat on a computer, with "Start my first
+read.", and go on only with what the schedule already holds. Never read a source's recorded data
+into the chat in its place.
 
 Call start_import once: it answers ticket, send_to, script_at, latest and garmin_key. Then look
 through your own tool list and this skill's folder for a source of recorded trainings.
@@ -68,7 +76,9 @@ through your own tool list and this skill's folder for a source of recorded trai
   - state garmin_blocked or schedule_blocked: the place you run in may not reach the host the
     output names. Tell the athlete to allow it once (in Claude: Settings, Capabilities, the
     websites code execution may reach; in ChatGPT: Settings, Data controls, Work network access,
-    Allow public internet access), and go on when they say it is done.
+    Allow public internet access; in another assistant: its setting for the network of code
+    execution, where it has one), and go on when they say it is done. No such setting, or the
+    athlete would sooner not: the one line on their computer, below.
   - state busy: a run is still going; wait for it.
   - state or stopped_by garmin_slow_down: Garmin asked to wait. Go on with what is in, run the
     rest once more later in this chat, and say in the read what is still missing.
@@ -101,6 +111,33 @@ through your own tool list and this skill's folder for a source of recorded trai
   before the athlete agreed to store it. A run over their dates brings them in again by itself.
   Do that before you read, and say in the read how many still lack it.
 - Never ask for a key, a password or a token, and never open or print one.
+
+### One line on the athlete's computer
+
+For Garmin, when you can run no command that reaches the internet. With garmin_key none or
+refused, call link_garmin_key first and wait until the key is linked. Then call start_import and
+give the athlete one line to paste, with send_to, ticket and script_at from that answer and the
+dates filled in by you: the last 365 days.
+
+In the Terminal of a Mac or a Linux computer:
+
+    curl -fsSL "SCRIPT_AT" | python3 - --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
+
+In PowerShell on Windows:
+
+    curl.exe -fsSL "SCRIPT_AT" -o carry.py; python carry.py --send-to "SEND_TO" --ticket "TICKET" --from YYYY-MM-DD --to YYYY-MM-DD --all --brief
+
+Give only the line for their computer, with a few words on how its Terminal or PowerShell is
+opened. The line needs Python 3, and say so before they paste: a Mac offers to install its
+command line tools at the first python3, and they say yes and paste the line again; on Windows,
+when the line answers that Python was not found, they type python alone and press Enter, which
+opens the Microsoft Store on it, install it and paste the line again. Say in three lines what the line does: it reads their own trainings at Garmin
+with the key they linked and posts the files to their schedule; it runs until all are in and
+shows how many; the ticket in it is theirs alone and ends after 30 minutes. They paste nothing
+back: they say when it has ended. Then call start_import again: latest and owed say what is held,
+and list_recorded lists the trainings that came in.
+Not all in (the ticket ran out, or Garmin asked to wait): give the line once more with the new
+ticket; what is held is not sent twice.
 
 ## 3. Read
 

@@ -14,7 +14,7 @@ This repository holds 7 skills.
 | [Analyze a training](skills/analyze/SKILL.md) | Your assistant finds out which workout a training really was, also when you swapped days, reads it lap by lap against that workout, your race goal and earlier trainings of its kind, and draws it. | "How did my training go yesterday?" | [ZIP](https://pacado.run/en/help/skills/analyze/analyze.zip) · [page](https://pacado.run/en/help/skills/analyze) |
 | [Review](skills/review/SKILL.md) | Your assistant sets four-week blocks side by side, amounts, best efforts, load and the values it saved, and says what changed, what did not, and what the figures rest on. | "How did the last weeks go?" | [ZIP](https://pacado.run/en/help/skills/review/review.zip) · [page](https://pacado.run/en/help/skills/review) |
 | [Wrapped](skills/wrapped/SKILL.md) | Your assistant counts your year of recorded trainings, the distance, the time, the weeks, your weekdays and hours, the longest day, your races, the trainings that stand out as a race does, and your best efforts, and tells it as a story of cards, one figure a card. | "Show me my year in training." | [ZIP](https://pacado.run/en/help/skills/wrapped/wrapped.zip) · [page](https://pacado.run/en/help/skills/wrapped) |
-| [Get started](skills/start/SKILL.md) | Your assistant shows in a card what is left of your setup on the website, then leads you through the rest, one step at a time: the first read, the first schedule, then check-ins and reviews at set times. | "Get me started." | [ZIP](https://pacado.run/en/help/skills/start/start.zip) · [page](https://pacado.run/en/help/skills/start) |
+| [Get started](skills/start/SKILL.md) | Your assistant shows in a card what is left of your setup on the website, asks everything once, then does the rest in one go: a first read, your first schedule and a weekly check-in that changes the coming week by your own rules. | "Set me up." | [ZIP](https://pacado.run/en/help/skills/start/start.zip) · [page](https://pacado.run/en/help/skills/start) |
 
 New here? Get started holds the others as its steps and takes them in order. The plugin and the
 command line below bring every skill at once.
@@ -99,11 +99,15 @@ npx skills add pacadoruns/skills
 
 ### How do I get Claude to read my Garmin runs?
 
-Link your own Garmin key once at Pacado. With this skill, Claude fetches your recorded trainings
-from Garmin itself, hands each file to Pacado unopened, and reads them back lap by lap. Pacado
-never reads from Garmin. It works in Claude on the web and the desktop app with code execution
-on, after you allow two websites once, and in Claude Code. The steps are on
-[Connect Garmin to Claude](https://pacado.run/en/help/garmin/runs-to-your-assistant).
+Link your own Garmin key once at Pacado. With this skill, your assistant brings your recorded
+trainings from Garmin, hands each file to Pacado unopened, and reads them back lap by lap. Pacado
+never reads from Garmin. It does this itself where it has code execution that may reach the
+internet: Claude on the web or the desktop app on a paid plan, with code execution on and two
+websites allowed, Claude Code on a computer, or ChatGPT in a Work chat with network access.
+Anywhere else, such as ChatGPT otherwise, Grok, Mistral, Claude's Free plan or another assistant,
+it gives you one line to paste into Terminal or PowerShell on your own computer, which needs
+Python 3 and does the same. With only a phone, do it later from a computer. The steps are on
+[Bring your Garmin runs to your assistant](https://pacado.run/en/help/garmin/runs-to-your-assistant).
 
 ### Can an assistant work out my heart rate zones and VO2max from my own trainings?
 

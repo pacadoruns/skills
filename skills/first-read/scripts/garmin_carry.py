@@ -8,7 +8,12 @@ calls Garmin. No file content and no key is printed: the output is one JSON obje
 trainings as the schedule then holds them.
 
   python3 garmin_carry.py --send-to <send_to> --ticket <ticket>
-      [--from YYYY-MM-DD --to YYYY-MM-DD | --ids 123,456] [--again] [--max 25]
+      [--from YYYY-MM-DD --to YYYY-MM-DD | --ids 123,456] [--again] [--max 25] [--all]
+
+One run brings at most --max trainings and says how many are left. With --all the run goes on
+until none are left or something stops it, says each round on standard error and prints one
+report at the end, its lines in the short form of --brief. It can be run from standard input
+(python3 - ...).
 
 Run one at a time: a second run started while one is going answers state busy.
 
@@ -198,6 +203,7 @@ def main():
     p.add_argument("--ids")
     p.add_argument("--again", action="store_true")
     p.add_argument("--brief", action="store_true")
+    p.add_argument("--all", action="store_true", dest="every")
     p.add_argument("--max", type=int, default=25)
     p.add_argument("--key-file")
     a = p.parse_args()
@@ -220,9 +226,12 @@ def main():
         if start > end or (end - start).days > RANGE_DAYS_MAX:
             stop("invalid", problem="a range runs forward and spans at most %d days" % RANGE_DAYS_MAX)
     limit = max(1, min(a.max, 50))
+    # A whole year in one report stays short: every round gives the brief form.
+    brief = a.brief or a.every
     if not take_lock():
         stop("busy", problem="another carry is running here; run one at a time, the next when this one has answered")
 
+    report = None
     try:
         # 1. The key: the athlete's own file, or the schedule's key locker, with the ticket.
         if a.key_file:
@@ -277,7 +286,7 @@ def main():
             already = len(ids) - len(wanted)
 
         # 5. Download each file from Garmin and post it, unopened, to the import.
-        now = wanted[:limit]
+        report = {"source": SOURCE, "state": "ready", "sent": [], "already_held": already, "not_sent": [], "left": len(wanted)}
         lock = threading.Lock()
         state = {"stop": None, "chars": 0, "owed": None, "paused": False, "unavailable": 0}
 
@@ -335,30 +344,39 @@ def main():
                 return ("not_sent", run_id, refused)
             answer = json.loads(body.decode("utf-8", "replace"))
             line = answer.get("line") if isinstance(answer.get("line"), dict) else {"sport": answer.get("sport"), "date": answer.get("date")}
-            if a.brief:
+            if brief:
                 # A year at once: the line stays at the schedule, which lists it again in a shorter form.
                 sent = {"id": run_id, "stored": answer.get("stored"), "sport": answer.get("sport"), "date": answer.get("date")}
             else:
                 sent = {"id": run_id, "stored": answer.get("stored"), "line": line}
             with lock:
-                state["chars"] += len(json.dumps(sent if a.brief else line))
+                state["chars"] += len(json.dumps(sent if brief else line))
                 state["owed"] = answer.get("owed", state["owed"])
             return ("sent", run_id, sent)
 
         with ThreadPoolExecutor(max_workers=WIDTH) as pool:
-            results = list(pool.map(one, now))
+            for at in range(0, len(wanted), limit):
+                state["chars"] = 0
+                for kind, run_id, value in list(pool.map(one, wanted[at : at + limit])):
+                    if kind == "sent":
+                        report["sent"].append(value)
+                        report["left"] -= 1
+                    elif kind == "not_sent":
+                        report["not_sent"].append({"id": run_id, "reason": value})
+                        report["left"] -= 1
+                if not a.every:
+                    break
+                sys.stderr.write("carry: %d sent, %d not sent, %d left\n" % (len(report["sent"]), len(report["not_sent"]), report["left"]))
+                sys.stderr.flush()
+                if state["stop"]:
+                    break
     except Blocked as e:
         where = "garmin_blocked" if e.host == urllib.parse.urlsplit(GARMIN).hostname else "schedule_blocked"
-        stop(where, host=e.host, why=e.why)
+        if report is None or not report["sent"]:
+            stop(where, host=e.host, why=e.why)
+        # A long run that loses its way later still says what it brought in.
+        report.update(stopped_by=where, host=e.host, why=e.why)
 
-    report = {"source": SOURCE, "state": "ready", "sent": [], "already_held": already, "not_sent": [], "left": len(wanted) - len(now)}
-    for kind, run_id, value in results:
-        if kind == "sent":
-            report["sent"].append(value)
-        elif kind == "left":
-            report["left"] += 1
-        else:
-            report["not_sent"].append({"id": run_id, "reason": value})
     if state["stop"] and not report["sent"]:
         report["state"] = state["stop"]
     elif state["stop"]:
