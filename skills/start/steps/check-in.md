@@ -120,5 +120,6 @@ list the notes in text first.
 The athlete can run this check-in on a schedule if their assistant can run a prompt at set times.
 The connector runs nothing on its own. The check-in that also changes the coming week by the
 athlete's rules is the weekly one: get_guide with step "weekly".
+The morning check-in with the readiness for the day is the daily one: get_guide with step "daily".
 
 If a tool answers that the schedule is not available, say so in one line and stop.
