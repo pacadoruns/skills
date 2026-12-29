@@ -76,7 +76,8 @@ here. Do not do a finished step again unless the athlete asks.
 get_setup's garmin_sync says how Garmin trainings come in. When garmin_sync.available and no key
 is linked (server_reads false), and the athlete does not train without Garmin, call
 link_garmin_key first. When garmin_sync.relink, say in one line that linking the key again lets
-the server fetch their trainings by itself, and call link_garmin_key; do not wait for it. Then
+the server fetch their trainings, sleep, HRV and resting heart rate by itself, and call
+link_garmin_key; do not wait for it. Then
 send one message. Wait for the answer only where the message asks something: the question below,
 or a first key to link. Where the schedule is written already and neither applies, send it and go
 on at once.

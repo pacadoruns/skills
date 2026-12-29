@@ -16,10 +16,18 @@ out.
    skill's steps/check-in.md, or get_guide with step "check-in"). Give a held training without a
    load its load as the first-read step says (steps/first-read.md, or get_guide with step
    "first-read"), so that fatigue counts yesterday.
-3. Read sleep, HRV and resting heart rate of last night, and set each against the athlete's own
-   last weeks, never against a population norm. Read them from another source you can read; else
-   ask the athlete, when they are in the chat. What you cannot read goes in missing and is said
-   once, in one line, and the score rests on the rest.
+3. Call get_measures. It holds last night's sleep, HRV and resting heart rate, with over: the
+   athlete's own averages of the 28 days before; reads says whether our server fetches them.
+   reads on: set each figure against those averages, never against a population norm, and do not
+   work an average out yourself when over gives it. A measure that is null, or last_night.in false,
+   goes in missing and is said in one line. When last_night.in is false, say that the night is not
+   in yet (the watch has not synced) and that "Run my daily check-in." after waking scores again
+   with it. reads relink: say in one line that linking the Garmin key again lets our server fetch
+   sleep, HRV and resting heart rate, call link_garmin_key as the check-in step does, and meanwhile
+   read them from another source you can read, or ask the athlete, when they are in the chat.
+   reads off: read them from another source you can read; else ask the athlete, when they are in
+   the chat. What you cannot read goes in missing and is said once, in one line, and the score
+   rests on the rest.
 4. Work the score out by rules of your own, a whole number from 0 to 100, and write the rules in
    method. Keep to the method of readiness.latest in the briefing; when you change it, say in one
    line what you changed and why. A body or life note is the athlete's own word and counts, with

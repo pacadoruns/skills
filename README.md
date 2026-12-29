@@ -45,8 +45,6 @@ More on [the skill's page](https://pacado.run/en/help/skills/first-read).
 - A source of recorded trainings your assistant can reach:
   [Garmin](https://pacado.run/en/help/garmin/runs-to-your-assistant) or
   [Strava](https://pacado.run/en/help/garmin/strava-to-your-assistant).
-- The tick at **Store the heart rate my assistant records with a workout** on your account page.
-  Saving estimates needs it.
 
 ## Install
 

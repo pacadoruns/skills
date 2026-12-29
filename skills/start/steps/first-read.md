@@ -61,8 +61,8 @@ shows a card and answers link_at and key_at. Give the athlete the taps, on a pho
 The key goes into the card or that page, never into the chat. Then call start_import again.
 
 When garmin_sync.relink, their key is linked but our server does not use it yet: say in one line
-that linking the key again lets the server fetch their trainings by itself, and call
-link_garmin_key. Do not wait for it: until then carry, as under "You carry them".
+that linking the key again lets the server fetch their trainings, sleep, HRV and resting heart
+rate by itself, and call link_garmin_key. Do not wait for it: until then carry, as under "You carry them".
 
 ### Our server reads Garmin
 

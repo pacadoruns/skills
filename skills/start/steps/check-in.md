@@ -14,8 +14,8 @@ what the athlete tells you.
    cannot reach Garmin right now: say so in one line, with since when, and carry them as below. When garmin_sync.available and garmin_key is none or
    refused, call link_garmin_key and give the athlete its taps, as step 2 of the first-read step
    names them; from then on the server brings them in. When garmin_sync.relink, say in one line
-   that linking the key again lets the server fetch the trainings by itself, call link_garmin_key
-   and carry them as below until then. Otherwise you carry them yourself, where
+   that linking the key again lets the server fetch the trainings, sleep, HRV and resting heart
+   rate by itself, call link_garmin_key and carry them as below until then. Otherwise you carry them yourself, where
    you can run a command (your own sandbox in a chat, or the athlete's computer); try before you
    say you cannot. From Garmin, with garmin_key linked:
    run this skill's scripts/garmin_carry.py with python3 (without this skill's folder: the same
