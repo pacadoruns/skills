@@ -10,7 +10,10 @@ rests on.
 ## 1. Read
 
 1. Call get_briefing with weeks_back 8. It gives today, the races with the days to go, every
-   week as scheduled, done and recorded, each week's change on the week before, and what is owed.
+   week as scheduled, done and recorded, each week's change on the week before, what is owed, and
+   the rules and notes: read them together.
+   A body or life note is the athlete's own word about themselves: take it as given, make no
+   diagnosis of it and add no cause they did not give.
 2. Call get_trends. It gives blocks of four weeks: per sport the trainings, distance, duration
    and the longest one; the best 1, 5, 20 and 60 minutes recorded in the block with the heart
    rate over that stretch; the block's summed load; fitness, fatigue and form on its last day;
@@ -52,6 +55,32 @@ In the athlete's language, short enough to read in two minutes:
 6. What you cannot tell from this, in one or two lines.
 
 Every figure you say is one a tool answered or one you saved. Fill in none. Write to the schedule
-only when the athlete asks.
+only when the athlete asks; the notes of section 4 need no asking. A change that goes against a
+rule note is not written until the athlete says so in this chat.
+
+## 4. Tidy the memory
+
+After the reply, go through every note once: call get_notes, then send the changes in one
+save_notes call with tidied: true (more than 20 steps: more calls, tidied on the last).
+
+- see what came up again in these weeks, with its date and in;
+- close what ended;
+- replace what changed;
+- link what belongs together: a goal to its race ({race: id}), a decision to the body note it
+  was made for ({note: id, as: "because"});
+- remove nothing the athlete did not ask to remove.
+
+owed.to_check above 0, with the athlete in the chat: ask whether those rules and preferences
+still hold; yes is a see, no is a close. Nothing to change: send steps [] with tidied: true. The
+call draws the map, so do not call show_notes after it.
+
+A note is one fact that would change a later schedule or a later reading of a training. What the
+schedule, the outcomes or the estimates already hold is not a note. One note for one fact: before
+you add one, read get_notes, the lapsed ones too, and where the fact is there already, give that
+note one more sighting (do: "see") in place of a second note. save_notes is about the signed-in
+person: a coach writes no note about an athlete.
+
+Asked what you know or remember about them, call show_notes, which draws the memory map; do not
+list the notes in text first.
 
 If a tool answers that the schedule is not available, say so in one line and stop.

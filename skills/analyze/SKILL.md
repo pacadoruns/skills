@@ -13,7 +13,9 @@ days ahead. The athlete has the totals on their wrist already; tell them what th
 
 1. Call get_briefing, then get_schedule from 10 days before the training to 10 days after it.
    Keep at hand: the races with their goals and days to go, the targets and notes of the
-   workouts, the predictions and thresholds, the profile with its rules.
+   workouts, the predictions and thresholds, the profile with its rules, and the notes.
+   A body or life note is the athlete's own word about themselves: take it as given, make no
+   diagnosis of it and add no cause they did not give.
 2. Find the training with list_recorded for its date. Not held yet: bring it in. Call
    start_import. Garmin: run this skill's scripts/garmin_carry.py with python3 (without this
    skill's folder: the same script from script_at), with --send-to, --ticket and the date as
@@ -152,5 +154,25 @@ Change nothing in the schedule before the athlete says yes. Then, in this order:
    the athlete said it, and step_results from lines_up, or as_run with the laps as they went when
    lines_up is null.
 3. Say in two lines what changed and what the week now holds.
+
+A change that goes against a rule note is not written until the athlete says so in this chat.
+
+## 7. What to remember
+
+A note is no change to the schedule: write it with save_notes without asking. Something you read
+in this training that will matter when later ones are read: an observation note, source read, with
+in naming this recorded training ({recorded: {source, id}}; not held: its workout), or see on the
+note that exists. Not the figures of this training said again. What the athlete says about
+themselves that will matter again: a note, source said, in their words. Nothing of that kind:
+write none.
+
+A note is one fact that would change a later schedule or a later reading of a training. What the
+schedule, the outcomes or the estimates already hold is not a note. One note for one fact: before
+you add one, read get_notes, the lapsed ones too, and where the fact is there already, give that
+note one more sighting (do: "see") in place of a second note. save_notes is about the signed-in
+person: a coach writes no note about an athlete.
+
+Asked what you know or remember about them, call show_notes, which draws the memory map; do not
+list the notes in text first.
 
 If a tool answers that the schedule is not available, say so in one line and stop.

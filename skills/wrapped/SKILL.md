@@ -13,7 +13,7 @@ It is a look back and nothing else. It plans nothing, and it writes nothing to t
 
 ## 1. Read
 
-1. Call get_briefing. Keep today, recorded.held, recorded.first and recorded.latest.
+1. Call get_briefing. Keep today, recorded.held, recorded.first, recorded.latest and notes.
 2. Set the stretch: 1 January of this year to today, unless the athlete names another. It never
    starts before recorded.first. When it starts later than the athlete asked, or recorded.held is
    0, say so first; with nothing held, say that their recorded trainings have to come in first,
@@ -40,8 +40,9 @@ It is a look back and nothing else. It plans nothing, and it writes nothing to t
      length either way;
    - the day: a short training recorded just before it that morning, as a warm-up is;
    - a best effort of the stretch from get_trends that falls inside it;
-   - the athlete's own words that name it: the profile in the briefing, a title from another
-     connector, the title of a workout of that date (get_schedule with from and to that day).
+   - the athlete's own words that name it: the profile and notes in the briefing, a title from
+     another connector, the title of a workout of that date (get_schedule with from and to that
+     day).
    A training is a highlight when the athlete's words name it, or when two signs point to it and
    one of them is its length, distance or speed. Keep the five that stand out most, at most, and
    none that is held as a race already.
@@ -101,6 +102,8 @@ moved forward. In this order, as far as the figures are there:
 
 - The athlete's own words lead where you have them: a title they wrote, a note on a workout.
   Quote them exactly and add nothing to them.
+- A card is made to be shown to others: what a note of the memory says about their body or life
+  goes on none.
 - Say a figure and what it is set against, and leave the cheering to the athlete. No grade and
   no medal words. A year with less in it than the one before is said as plainly as one with more.
 - A best effort is the best that was recorded in a stretch of minutes, inside any training. It
@@ -195,5 +198,8 @@ signs each rests on, so the athlete can say which were races. Offer one thing on
 another stretch.
 
 Every figure comes from a tool's answer or is counted here from such figures. Fill in none.
+
+Asked what you know or remember about them, call show_notes, which draws the memory map; do not
+list the notes in text first.
 
 If a tool answers that the schedule is not available, say so in one line and stop.

@@ -6,7 +6,10 @@ neither do you.
 
 ## Steps
 
-1. Call get_briefing: its profile holds rules and usual_week. Call get_schedule: its unchecked
+1. Call get_briefing: its profile holds rules and usual_week; read its notes with the rules.
+   A body or life note is the athlete's own word about themselves: take it as given, make no
+   diagnosis of it and add no cause they did not give.
+   Call get_schedule: its unchecked
    list holds the past workouts without an outcome, and it holds the coming 7 days. When
    estimates.history_complete is false, the first read is still owed: say so in one line of the
    report, with the sentence that starts it, "Start my first read.", and go on.
@@ -23,8 +26,12 @@ neither do you.
    in the coming 7 days. Read the schedule again, then save the changes the rules allow without
    asking, with save_workouts, each call with a reason that names the rule in the athlete's
    words. A change no rule covers is not written: it becomes a question. No rules stored: change
-   nothing.
-5. Report in a few lines: what you recorded, what you changed and by which rule, what you left
+   nothing. A change that goes against a rule note is not written until the athlete says so in
+   this chat.
+5. When notes.count.active is above 0 and notes.owed.days_since_tidy is null or 28 or more: tidy
+   the memory as section 4 of the review step says (this skill's steps/review.md, or get_guide with step
+   "review").
+6. Report in a few lines: what you recorded, what you changed and by which rule, what you left
    unchecked, and the questions that are open. When you changed a workout, say once that it is
    undone with "Undo the last change." for 30 days. When nothing new could be brought in, say so
    in one line, and that the athlete answers here with "Run my weekly check-in." to get the one
@@ -41,7 +48,16 @@ confirmed: true yourself: a call that answers confirm_needed becomes a question 
 Put your questions and record what they answer, also when they answer the report of a run at a
 set time: then go through the rules again with what they said. When they say something that
 holds from now on,
-add it to rules with set_profile, in their words; send every field the briefing gave back along
-with it.
+write it with save_notes, kind rule or preference, source said, in their words. What they say
+about a day that will matter again is kept as step 5 of the check-in step says.
+
+A note is one fact that would change a later schedule or a later reading of a training. What the
+schedule, the outcomes or the estimates already hold is not a note. One note for one fact: before
+you add one, read get_notes, the lapsed ones too, and where the fact is there already, give that
+note one more sighting (do: "see") in place of a second note. save_notes is about the signed-in
+person: a coach writes no note about an athlete.
+
+Asked what you know or remember about them, call show_notes, which draws the memory map; do not
+list the notes in text first.
 
 If a tool answers that the schedule is not available, say so in one line and stop.

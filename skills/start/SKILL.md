@@ -58,6 +58,10 @@ Call get_briefing. It says what is there already:
 - No week from this one on holds a scheduled workout: the first schedule is not written.
 - The weekly check-in cannot be seen from here: ask about it in step 1 unless the athlete says
   it runs.
+- notes.count.active is above 0: the memory holds notes about the athlete already. Read them
+  with the rules, and ask nothing they answer.
+  A body or life note is the athlete's own word about themselves: take it as given, make no
+  diagnosis of it and add no cause they did not give.
 
 Tell the athlete in two lines what is done and what is left; say nothing of the website's setup
 here. Do not do a finished step again unless the athlete asks.
@@ -80,8 +84,9 @@ parts that are done.
   own words: what may be changed in the coming week without asking, and what they want to be
   asked about first.
 
-Store the answers with set_profile as the steps say, the rules as one line each in rules. An
-athlete who answers a part: go on with that part and ask no second round.
+Store the answers as the steps say: the usual week with set_profile, each rule, also those for the
+weekly check-in, as a note with save_notes (the schedule step, "The memory"). An athlete who
+answers a part: go on with that part and ask no second round.
 
 ## 2. The first read
 
@@ -137,6 +142,10 @@ athlete, say that the lines of each run wait in its chat.
 
 Tell the athlete in a few lines what is set up, what runs when, and the sentences that start
 each part by hand: "Run my weekly check-in.", "How was my run?", "How did the last weeks go?",
-"Change my schedule." Each has its steps in get_guide.
+"Change my schedule." Each has its steps in get_guide. Say in one line that what is worth
+remembering is kept as notes, and that "What do you know about me?" draws them.
+
+Asked what you know or remember about them, call show_notes, which draws the memory map; do not
+list the notes in text first.
 
 If a tool answers that the schedule is not available, say so in one line and stop.
