@@ -1,14 +1,14 @@
 ---
 name: start
-description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), to run their weekly check-in, to run or set up their daily check-in, or asks for their readiness: check the setup and show what is left on the website, send one message, then link Garmin, write the first schedule, do the first read and set up a weekly check-in that changes the coming week by the athlete's rules and a daily check-in with their readiness for the day, in one go."
+description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), to run their weekly check-in (\"weekly\", \"weekrapport\"), to run or set up their daily training status (\"status\"), or asks for their readiness: check the setup and show what is left on the website, send one message, then link Garmin, write the first schedule, do the first read and set up a daily training status and a weekly check-in with a weekly report that changes the coming week by the athlete's rules, in one go."
 ---
 
 # Get started
 
 From nothing to a running routine, in one chat: the setup, the Garmin key, a first schedule, a
-first read of where the athlete stands, a weekly check-in that changes the coming week by the
-athlete's own rules, and a daily check-in with the readiness for the day. This skill sets the
-order and nothing else. Each step has a text of its own: with this skill's folder, the file in its steps folder; without it, get_guide gives the same text
+first read of where the athlete stands, a daily training status every morning (the daily
+check-in) and a weekly check-in that gives the weekly report and changes the coming week by the
+athlete's own rules. This skill sets the order and nothing else. Each step has a text of its own: with this skill's folder, the file in its steps folder; without it, get_guide gives the same text
 by the step's name. When you reach a step, read its text in full and follow it exactly; where a
 step's text says "this skill", it means this one.
 
@@ -18,12 +18,21 @@ changed. Say in one line where you are when a step starts. What stops one step (
 trainings, a setting only the athlete can change) does not stop the next: say in one line what was
 left out and how it is done later, and go on.
 
-Asked only to run the weekly check-in ("Run my weekly check-in.", or the prompt of a run at a
-set time): follow the weekly step (steps/weekly.md, or get_guide with step "weekly") and nothing
-else of this skill. Asked to run or set up the daily check-in ("Run my daily check-in.", "Set up
-my daily check-in.", or the prompt of a run at a set time with step "daily"), or asked "What is my
-readiness?": follow the daily step (steps/daily.md, or get_guide with step "daily") and nothing
-else of this skill. Asked to finish the first read: the first-read step alone.
+This skill is the athlete's own, with one exception: the weekly check-in can be run by a coach
+for an athlete they coach. A coach runs nothing else of it for an athlete, and in that one run
+follows only "A coach's run" of the weekly step, where every call carries athlete.
+
+Asked only to run the weekly check-in ("Run my weekly check-in.", "weekly", "weekrapport", or the prompt of a
+run at a set time): call get_guide with step "weekly", also when this skill's folder holds that
+file (the call is how the schedule sees the run), follow it and nothing else of this skill. A
+coach running it for an athlete passes athlete to that call too; without it the run is the
+coach's own. Asked
+for the daily training status ("status", "Run my daily check-in.", "What is my readiness?", or
+the prompt of a run at a set time with step "daily"): follow the daily step (steps/daily.md, or
+get_guide with step "daily") and nothing else. Asked for one step alone ("Start my first read.",
+"Finish my first read.", "Write my first schedule.", "Set up my daily training status.", "Set up my
+weekly report and update.", also as "daily check-in" and "weekly check-in" or in the athlete's
+language): that step alone (first-read, schedule, step 5 or step 6 here).
 
 ## Before step 0: the connector and the setup
 
@@ -49,9 +58,10 @@ sign_up by sign_up_label when there is one.
    wait. When the athlete is back, call get_setup again and go by that answer; what was answered
    here is not asked again.
 4. schedule is ended: say line, and stop.
-5. schedule is open: go on at step 0. When next is not null, name that step once, in one line, as
-   something the athlete does on the website, at continue_at when it is there; it is not one of
-   this skill's steps, and the work starts all the same.
+5. schedule is open: go on at step 0. When next is watch, connect, key or sign_up, name that step
+   once, in one line, as something the athlete does on the website, at continue_at when it is
+   there; it is not one of this skill's steps, and the work starts all the same. The steps
+   first_read, schedule, daily_status and weekly are this skill's own work.
 
 ## 0. Where the athlete is
 
@@ -59,10 +69,10 @@ Call get_briefing. It says what is there already:
 
 - recorded.held is 0, or estimates.history_complete is false: the first read is not done.
 - No week from this one on holds a scheduled workout: the first schedule is not written.
-- The weekly check-in cannot be seen from here: set it up in step 5 unless the athlete says it
-  runs.
-- The daily check-in cannot be seen from here either: set it up in step 6 unless the athlete says
-  it runs.
+- get_setup's daily_status and weekly say in run.state where each stands. Set up the daily
+  training status (step 5) and the weekly check-in (step 6) when it is not_set or missed. When the
+  athlete says it runs already, or you see it among your runs at set times, make no second one,
+  and record its time as that step says.
 - notes.count.active is above 0: the memory holds notes about the athlete already. Read them
   with the rules, and ask nothing they answer.
   A body or life note is the athlete's own word about themselves: take it as given, make no
@@ -88,12 +98,13 @@ on at once.
   first-read step names them. It needs no computer; a phone does.
 - If they like, along with the answer: races and all-out efforts of the last year, body weight,
   what they never want in a week. None of it is needed to go on.
-- The weekly check-in as it will be set up, stated, not asked: Sunday at 19:00 their time, and
-  the rule "a workout may move to another day of the same week; anything else is asked first".
-  Say that they can change the day, the time and the rule now or whenever later.
-- The daily check-in, stated the same way: every morning at 06:00 their time, with their
-  readiness for the day and what it means for that day's workout. Say that they can change the
-  time now or whenever later.
+- The daily training status as it will be set up, stated, not asked: every morning at 06:00 their
+  time, their readiness for the day and what it means for that day's workout. They can change the
+  time in one sentence, now or later.
+- The weekly check-in, stated the same way: Sunday at 19:00 their time, first the weekly report,
+  then the coming week changed by the rule "a workout may move to another day of the same week;
+  anything else is asked first". They can change the day, the time and the rule in one sentence,
+  now or later.
 
 Do not ask where their trainings are recorded unless no Garmin key is linked and they name no
 source, and never ask what computer they have. Store what they said as the steps say: the usual
@@ -139,20 +150,40 @@ When you cannot, give the sentence "Finish my first read." to say in a week.
 Where the trainings come by the one line on the athlete's computer, give the line, do steps 5 and
 6 while it runs, and give the read when they say it has ended.
 
-## 5. The weekly check-in
+## 5. The daily training status
+
+Set it up as "Setting it up" of the daily step says (steps/daily.md, or get_guide with step
+"daily"). No yes is needed: step 1 stated it. When the athlete says it runs already, or you can
+see one among your runs at set times, make no second one. When you can run a prompt at set times
+(a scheduled task, an automation), make one run, every day, at 06:00 their time (or the time they
+named), with exactly this as its prompt:
+
+"Run my daily check-in: call the get_guide tool of Pacado with step "daily" and follow
+it. Nobody is here to answer, so ask nothing."
+
+Record it, so the setup card can show it: call set_profile with only runs, daily the time
+("06:00"). Then say in two lines when it runs and how the athlete stops it. When you cannot run
+anything at set times, say in one line: say "status" each morning, and record daily "on_request".
+When they change the time, change the run and record the new time; when they stop it, record null.
+
+## 6. The weekly check-in
 
 Store the check-in's rules now as rule notes (save_notes), those not stored in step 1: the
-athlete's words, or the rule of step 1 when they said nothing against it. No yes is needed. When the athlete says a weekly
-check-in runs already, or you can see one among your runs at set times, make no second one. When
-you can run a prompt at set times (a scheduled task, an automation), make one run, every week, at
+athlete's words, or the rule of step 1 when they said nothing against it. No yes is needed. Do not
+call get_guide with step "weekly" while setting it up: the schedule counts that call as a run.
+When the athlete says a weekly check-in runs already, or you can see one among your runs at set
+times, make no second one. When you can run a prompt at set times, make one run, every week, at
 their day and time (Sunday at 19:00 when they named none), with exactly this as its prompt:
 
 "Run my weekly check-in: call the get_guide tool of Pacado with step "weekly" and
 follow it for my schedule. Nobody is here to answer, so ask nothing."
 
-Then say in three lines what you scheduled, when it runs, where its lines will show and how the
-athlete stops it. When you cannot run anything at set times, say so in one line and give the
-sentence to say once a week instead: "Run my weekly check-in."
+That one run gives the weekly report and then updates the week. Then say in three lines what you
+scheduled, when it runs, where its lines will show and how the athlete stops it. When you cannot
+run anything at set times, say in one line: say "weekly" once a week. Record it as step 5 does:
+set_profile with only runs, weekly {"day": "sun", "time": "19:00"} with their day and time, or
+"on_request" when you cannot run at set times; a new time when they change it, null when they
+stop it.
 
 Offer a review every four weeks in one line (the same prompt with step "review"). Only where
 garmin_sync.server_reads is false, offer a check-in each evening too, which carries the day's
@@ -168,25 +199,11 @@ that tells the athlete itself when a run is done, the lines reach them there: en
 them, and take what the athlete answers there as a chat. When you have no way to reach the
 athlete, say that the lines of each run wait in its chat.
 
-## 6. The daily check-in
-
-Set it up as "Setting it up" of the daily step says (steps/daily.md, or get_guide with step
-"daily"). No yes is needed: step 1 stated it. When the athlete says a daily check-in runs already,
-or you can see one among your runs at set times, make no second one. When you can run a prompt at
-set times, make one run, every day, at 06:00 their time (or the time they named), with exactly this
-as its prompt:
-
-"Run my daily check-in: call the get_guide tool of Pacado with step "daily" and follow
-it. Nobody is here to answer, so ask nothing."
-
-Then say in two lines when it runs and how the athlete stops it. When you cannot run anything at
-set times, give the sentence to say each morning: "Run my daily check-in."
-
 ## 7. The end
 
-Tell the athlete in a few lines what is set up, what runs when, and the sentences that start
-each part by hand: "Run my weekly check-in.", "Run my daily check-in.", "What is my readiness?"
-(call show_readiness), "How was my run?", "How did the last weeks go?",
+Tell the athlete in a few lines what is set up, what runs when, and what starts each part by
+hand: "status" (the daily training status), "weekly" or "weekrapport" (the weekly report and the update), "What
+is my readiness?" (call show_readiness), "How was my run?", "How did the last weeks go?",
 "Change my schedule." Each has its steps in get_guide. Say in one line that what is worth
 remembering is kept as notes, and that "What do you know about me?" draws them.
 

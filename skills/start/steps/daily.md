@@ -1,8 +1,8 @@
 # Daily check-in
 
-Every morning: the athlete's readiness for the day, a score from 0 to 100 that you work out, and
-what it means for today's workout. The schedule stores the score and draws it; it never works one
-out.
+The daily training status: every morning, the athlete's readiness for the day, a score from 0 to
+100 that you work out, and what it means for today's workout. The schedule stores the score and
+draws it; it never works one out. The athlete may ask for it with "status".
 
 ## Steps
 
@@ -21,7 +21,7 @@ out.
    reads on: set each figure against those averages, never against a population norm, and do not
    work an average out yourself when over gives it. A measure that is null, or last_night.in false,
    goes in missing and is said in one line. When last_night.in is false, say that the night is not
-   in yet (the watch has not synced) and that "Run my daily check-in." after waking scores again
+   in yet (the watch has not synced) and that "status" after waking scores again
    with it. reads relink: say in one line that linking the Garmin key again lets our server fetch
    sleep, HRV and resting heart rate, call link_garmin_key as the check-in step does, and meanwhile
    read them from another source you can read, or ask the athlete, when they are in the chat.
@@ -44,7 +44,8 @@ out.
 7. Report: the card, then at most six lines. No praise. The score is your reading of the figures,
    not a medical statement.
 
-The reading is about the signed-in person: a coach saves none for an athlete.
+This step is the athlete's own. The reading is about the signed-in person: a coach saves none for
+an athlete, does not run this step for one, and passes athlete to none of its calls.
 
 ## With nobody in the chat
 
@@ -60,12 +61,12 @@ save the change you offered. When they say something about today (slept badly, s
 the score out again with it and save it again: it takes the place of today's reading. What they say
 that will matter again is kept as step 5 of the check-in step says.
 
-Asked "What is my readiness?": call show_readiness, which draws the latest reading. No reading
+Asked "status": run the steps above for today. Asked "What is my readiness?": call show_readiness, which draws the latest reading. No reading
 for today: say so, and run the steps above.
 
 ## Setting it up
 
-When the athlete asks to set up the daily check-in ("Set up my daily check-in."), say that it runs
+When the athlete asks to set up the daily check-in ("Set up my daily training status.", "Set up my daily check-in."), say that it runs
 every morning at 06:00 their time, and that they can change the time now or whenever later. No yes
 is needed. When the athlete says a daily check-in runs already, or you can see one among your runs
 at set times, make no second one. When you can run a prompt at set times (a scheduled task, an
@@ -75,9 +76,11 @@ prompt:
 "Run my daily check-in: call the get_guide tool of the schedule connector with step "daily" and follow
 it. Nobody is here to answer, so ask nothing."
 
-Then say in two lines when it runs, where its report shows and how the athlete stops it. When you
-cannot run anything at set times, say so in one line and give the sentence to say each morning:
-"Run my daily check-in."
+Record it, so the setup card can show it: call set_profile with only runs, daily the time
+("06:00"). Then say in two lines when it runs, where its report shows and how the athlete stops
+it. When you cannot run anything at set times, say in one line: say "status" each morning, and
+record daily "on_request". When they change the time, change the run and record the new time; when
+they stop it, record null.
 
 Asked what you know or remember about them, call show_notes, which draws the memory map; do not
 list the notes in text first.
