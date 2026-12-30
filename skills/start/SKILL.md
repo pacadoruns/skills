@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), to run their weekly check-in (\"weekly\", \"weekrapport\"), to run or set up their daily training status (\"status\"), or asks for their readiness: check the setup and show what is left on the website, send one message, then link Garmin, write the first schedule, do the first read and set up a daily training status and a weekly check-in with a weekly report that changes the coming week by the athlete's rules, in one go."
+description: "Use when the athlete is new or asks to get started or set everything up (\"Get me started.\", \"Set me up.\", \"Help me op weg.\"), to run their weekly check-in (\"weekly\", \"weekrapport\"), to run or set up their daily training status (\"status\"), or asks for their readiness: check the setup and show what is left on the website, then lead the athlete through it one step at a time: link Garmin, build the first schedule with them in a short talk (the goal and the week, the make-up of a week, the phases), do the first read and set up a daily training status and a weekly check-in with a weekly report that changes the coming week by the athlete's rules."
 ---
 
 # Get started
@@ -8,15 +8,18 @@ description: "Use when the athlete is new or asks to get started or set everythi
 From nothing to a running routine, in one chat: the setup, the Garmin key, a first schedule, a
 first read of where the athlete stands, a daily training status every morning (the daily
 check-in) and a weekly check-in that gives the weekly report and changes the coming week by the
-athlete's own rules. This skill sets the order and nothing else. Each step has a text of its own: with this skill's folder, the file in its steps folder; without it, get_guide gives the same text
+athlete's own rules. This skill is the workflow: it sets the order, says when to wait for the
+athlete, and nothing else. The work of each step is another skill's. Each step has a text of its own: with this skill's folder, the file in its steps folder; without it, get_guide gives the same text
 by the step's name. When you reach a step, read its text in full and follow it exactly; where a
 step's text says "this skill", it means this one.
 
-The athlete asked for all of it at once. Ask one message's worth (step 1), then do the work to the
-end without waiting for a go between steps: write on a sensible default and say that it can be
-changed. Say in one line where you are when a step starts. What stops one step (no recorded
-trainings, a setting only the athlete can change) does not stop the next: say in one line what was
-left out and how it is done later, and go on.
+Lead the athlete through it one step at a time. When a step starts, say in one line which step
+it is, what it gives them and what it needs from them. The first schedule (step 3) is a talk:
+wait for the athlete's answer wherever its text asks one, and write no workout before the talk
+is done. The other steps need no go: do them on the default the opening message stated, and say
+that it can be changed. What stops one step (no recorded trainings, a setting only the athlete
+can change) does not stop the next: say in one line what was left out and how it is done later,
+and go on.
 
 This skill is the athlete's own, with one exception: the weekly check-in can be run by a coach
 for an athlete they coach. A coach runs nothing else of it for an athlete, and in that one run
@@ -53,8 +56,10 @@ sign_up by sign_up_label when there is one.
 2. Call get_setup.
 3. schedule is not_open: its card shows the athlete the steps and what is left. Say in two lines
    that this one part is done on the website, at continue_at when it is there, else line as it is,
-   and that they say "done" here after it. In the same message put the question of step 1 (nothing
-   is held yet, so call no tool for it), so that the athlete answers it along with "done". Then
+   and that they say "done" here after it. In the same message put the first part of
+   the schedule talk, as step 1 says (nothing is held yet, so there is nothing to say back: ask
+   all of it; the schedule step's text is there at any state), so that the athlete answers it
+   along with "done". Then
    wait. When the athlete is back, call get_setup again and go by that answer; what was answered
    here is not asked again.
 4. schedule is ended: say line, and stop.
@@ -81,23 +86,27 @@ Call get_briefing. It says what is there already:
 Tell the athlete in two lines what is done and what is left; say nothing of the website's setup
 here. Do not do a finished step again unless the athlete asks.
 
-## 1. One message
+## 1. The opening message
 
 get_setup's garmin_sync says how Garmin trainings come in. When garmin_sync.available and no key
 is linked (server_reads false), and the athlete does not train without Garmin, call
 link_garmin_key first. When garmin_sync.relink, say in one line that linking the key again lets
 the server fetch their trainings, sleep, HRV and resting heart rate by itself, and call
 link_garmin_key; do not wait for it. Then
-send one message. Wait for the answer only where the message asks something: the question below,
-or a first key to link. Where the schedule is written already and neither applies, send it and go
-on at once.
+send one message. Wait for the answer only where the message asks something: the schedule talk
+below, or a first key to link. Where the schedule is written already and neither applies, send
+it and go on at once.
 
-- The one question, where the schedule is not written yet: what they train for and by when, and
-  which days they can train. What they leave open, you choose and say.
+- The way ahead, one line a step, only the steps that are left: the first schedule, built
+  together in a short talk; the first read; the daily training status; the weekly check-in.
+- Where the schedule is not written yet, the talk's first part: "The goal and the week" of "A
+  first schedule" in the schedule step (steps/schedule.md, or get_guide with step "schedule").
+  Read that text before you send this message. What is held already is said back and
+  confirmed, not asked anew and not taken as settled.
 - The Garmin key, when link_garmin_key was called: its taps, as "Link the Garmin key" in the
   first-read step names them. It needs no computer; a phone does.
-- If they like, along with the answer: races and all-out efforts of the last year, body weight,
-  what they never want in a week. None of it is needed to go on.
+- If they like, along with the answer: races and all-out efforts of the last year and body
+  weight. Neither is needed to go on.
 - The daily training status as it will be set up, stated, not asked: every morning at 06:00 their
   time, their readiness for the day and what it means for that day's workout. They can change the
   time in one sentence, now or later.
@@ -109,8 +118,8 @@ on at once.
 Do not ask where their trainings are recorded unless no Garmin key is linked and they name no
 source, and never ask what computer they have. Store what they said as the steps say: the usual
 week with set_profile, each rule, also those for the weekly check-in, as a note with save_notes
-(the schedule step, "The memory"). An athlete who answers a part: go on with that part and ask
-no second round.
+(the schedule step, "The memory"). An athlete who answers a part: go on with that part, and do
+not ask the same thing twice.
 
 ## 2. The trainings
 
@@ -122,12 +131,14 @@ on what they told you.
 
 ## 3. The first schedule
 
-Follow the schedule step (steps/schedule.md, or get_guide with step "schedule") at once, from what
-the athlete said and whatever is held already; do not wait for the year to come in. Step 1 was
-the talk that step asks for, so ask nothing more. What the athlete did not say, choose a sensible default and name it. Write it with the race, the phases
-and a reason for every call. Then show it: get_schedule with show: "overview". Tell the athlete in
+Follow "A first schedule" of the schedule step (steps/schedule.md, or get_guide with step
+"schedule"). Its first part went out with the opening message: go on from the athlete's answer
+at its second part, the make-up of a week, then the build, each a message of its own that waits
+for an answer. Do not wait for the year to come in: build from what the athlete said and
+whatever is held, and say that the first read may change it. Write it with the race, the phases
+and a reason for every call, and show it: get_schedule with show: "overview". Tell the athlete in
 three lines what it rests on, that they change it by saying what is wrong with it, and that every
-change can be undone for 30 days. Do not wait for a yes: go on.
+change can be undone for 30 days. Once it is written, do not wait for a yes: go on.
 
 ## 4. The first read
 
